@@ -204,9 +204,10 @@ export type ThemePreference = 'light' | 'dark' | 'system';
 export interface Settings {
   defaultFormat: ExportFormat;
   theme: ThemePreference;
-  // PDF defaults (used from M3 onward; stored now so settings are stable)
+  // PDF defaults: single page sized to the image; A4/Letter + multi-page are opt-in.
   pdfPageSize: 'a4' | 'letter' | 'full';
   pdfOrientation: 'portrait' | 'landscape';
+  /** Persisted "Single page" / "Multiple pages" choice (false = single page). */
   pdfMultiPage: boolean;
   pdfMarginMm: number;
   quality: number; // 0..1, JPEG/WebP quality — PDF export is lossless (pdf-writer.ts)
@@ -256,9 +257,9 @@ export type ChromeMode = 'auto' | 'day' | 'dark';
 export const DEFAULT_SETTINGS: Settings = {
   defaultFormat: 'png',
   theme: 'system',
-  pdfPageSize: 'a4',
+  pdfPageSize: 'full',
   pdfOrientation: 'portrait',
-  pdfMultiPage: true,
+  pdfMultiPage: false,
   pdfMarginMm: 8,
   quality: 0.92,
   filenameTemplate: 'screenshot_{date}_{time}',

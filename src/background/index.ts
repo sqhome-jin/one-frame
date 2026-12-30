@@ -32,6 +32,7 @@ import {
   getLastRegion,
   getSettings,
   migrateExpressDefault,
+  migratePdfSinglePageDefault,
   onSettingsChanged,
   openCapture,
   setLastCapture,
@@ -101,7 +102,9 @@ const PAINT_SETTLE_MS = 60;
 // The express migration runs before the menus so the checkbox reads the
 // post-migration value. Installs and updates never open an extra tab.
 chrome.runtime.onInstalled.addListener((details) => {
-  void migrateExpressDefault(details.reason).then(() => createContextMenus());
+  void migrateExpressDefault(details.reason)
+    .then(() => migratePdfSinglePageDefault(details.reason))
+    .then(() => createContextMenus());
 });
 
 /** Contexts the capture menu appears in — everywhere on a page. */

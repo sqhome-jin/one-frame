@@ -71,6 +71,7 @@ export async function setSettings(patch: Partial<Settings>): Promise<Settings> {
 
 const EXPRESS_MIGRATED_KEY = 'openscreenshot:express-default-migrated';
 const EXPRESS_NOTE_KEY = 'openscreenshot:express-note-pending';
+const PDF_SINGLE_PAGE_MIGRATED_KEY = 'openscreenshot:pdf-single-page-default-migrated';
 
 /**
  * One-shot flip of `expressMode` to the new default. Stored settings persist
@@ -96,6 +97,30 @@ export async function migrateExpressDefault(reason: string): Promise<void> {
     [EXPRESS_MIGRATED_KEY]: true,
   };
   if (partial.expressMode !== true) write[EXPRESS_NOTE_KEY] = true;
+  await chrome.storage.local.set(write);
+}
+
+/**
+ * One-shot flip of the PDF default from A4 multi-page to one page sized to
+ * the image. Stored settings persist the whole object, so an install that
+ * ever wrote settings holds `pdfPageSize: 'a4'` and `pdfMultiPage: true`
+ * even when the user never touched the PDF options. Only those untouched
+ * defaults are flipped once; a custom page size or split choice survives.
+ */
+export async function migratePdfSinglePageDefault(reason: string): Promise<void> {
+  const stored = await chrome.storage.local.get([PDF_SINGLE_PAGE_MIGRATED_KEY, SETTINGS_KEY]);
+  if (stored[PDF_SINGLE_PAGE_MIGRATED_KEY]) return;
+  if (reason === 'install') {
+    // Fresh install: the default already applies; write nothing but the flag
+    // so stored settings stay empty and future default changes flow through.
+    await chrome.storage.local.set({ [PDF_SINGLE_PAGE_MIGRATED_KEY]: true });
+    return;
+  }
+  const partial = (stored[SETTINGS_KEY] ?? {}) as Partial<Settings>;
+  const write: Record<string, unknown> = { [PDF_SINGLE_PAGE_MIGRATED_KEY]: true };
+  if (partial.pdfPageSize === 'a4' && partial.pdfMultiPage === true) {
+    write[SETTINGS_KEY] = { ...partial, pdfPageSize: 'full', pdfMultiPage: false };
+  }
   await chrome.storage.local.set(write);
 }
 

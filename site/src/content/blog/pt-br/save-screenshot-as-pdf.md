@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Para salvar uma captura de tela como PDF no One Frame, abra a captura no editor, clique em **Salvar imagem** para abrir o diálogo **Exportar** e selecione **PDF**. O botão **PDF** na barra superior salva um PDF com um clique, usando suas configurações de PDF salvas: A4, retrato e várias páginas, até você alterá-las no diálogo. Escolha uma página de imagem única, um layout A4 ou Letter ou uma exportação em várias páginas, de acordo com a forma como o documento será lido.
+Para salvar uma captura de tela como PDF no One Frame, abra a captura no editor, clique em **Salvar imagem** para abrir o diálogo **Exportar** e selecione **PDF**. O botão **PDF** na barra superior salva um PDF com um clique, usando suas configurações de PDF salvas: uma página do tamanho da imagem, até você alterá-las no diálogo. Escolha uma página de imagem única, um layout A4 ou Letter ou uma exportação em várias páginas, de acordo com a forma como o documento será lido.
 
 ## Capture e prepare a captura de tela
 

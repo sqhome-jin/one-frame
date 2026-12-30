@@ -242,7 +242,7 @@ async function makeStripedCapture() {
   };
 }
 
-/** Tall enough that the default A4/portrait/8mm-margin PDF slices it into
+/** Tall enough that an A4/portrait/8mm-margin multi-page PDF slices it into
  * several pages (task 23's real per-page progress needs more than one page
  * to prove anything). */
 async function makeTallCapture() {
@@ -260,6 +260,21 @@ async function makeTallCapture() {
     title: 'tall smoke',
     capturedAt: Date.now(),
   };
+}
+
+/** Switch the open PDF export dialog from the single-page default to A4 multi-page. */
+async function selectPdfMultiPage(page) {
+  // The dialog re-reads settings on mount; let that resolve before choosing.
+  await new Promise((r) => setTimeout(r, 100));
+  await page.evaluate(() => {
+    const row = [...document.querySelectorAll('.modal-row')].find(
+      (r) => r.querySelector('.field-label')?.textContent === 'Pages',
+    );
+    const btn = [...(row?.querySelectorAll('.segmented-btn') ?? [])].find(
+      (b) => b.textContent.trim() === 'Multiple pages',
+    );
+    btn?.click();
+  });
 }
 
 /** A second, visibly different capture (green, and a different size than
@@ -454,6 +469,7 @@ async function testPdfRealProgress(browser, base, messages) {
   // explicit PDF button, all inside the same .format-grid (App.tsx).
   await page.click('.format-grid .format-card:last-child');
   await page.waitForSelector('.field-label');
+  await selectPdfMultiPage(page);
 
   await page.evaluate(() => {
     globalThis.__progressLog = [];
@@ -1101,6 +1117,7 @@ async function testPdfExportInBackgroundTab(browser, base, messages) {
   await page.waitForSelector('.modal', { timeout: 5000 });
   await page.click('.format-grid .format-card:last-child');
   await page.waitForSelector('.field-label');
+  await selectPdfMultiPage(page);
 
   const blankPage = await browser.newPage();
   await blankPage.bringToFront();
@@ -3217,6 +3234,7 @@ async function testCutInPdfExport(browser, base, messages) {
     await settle(220);
     await page.click('.format-grid .format-card:last-child');
     await page.waitForSelector('.field-label');
+    await selectPdfMultiPage(page);
     await page.click('.modal-actions .btn-primary');
     await page.waitForFunction(() => !document.querySelector('.modal'), { timeout: 20000 });
     const download = await page.evaluate(() => globalThis.__smoke.downloads.at(-1));
@@ -5153,7 +5171,9 @@ async function main() {
       'the same node got the new text — a polite region announces by mutation, not by being inserted with text already set',
     );
 
-    step('PDF format exposes Page size / Orientation, each carrying aria-pressed');
+    step(
+      'PDF format exposes Pages (single-page default), Page size / Orientation, each carrying aria-pressed',
+    );
     const segmentedRowButtons = (rowLabel) =>
       page.evaluate((label) => {
         const row = [...document.querySelectorAll('.modal-row')].find(
@@ -5164,21 +5184,42 @@ async function main() {
               label: b.textContent.trim(),
               pressed: b.getAttribute('aria-pressed'),
               selected: b.classList.contains('is-selected'),
+              disabled: b.disabled,
             }))
           : [];
       }, rowLabel);
     await page.$eval('.format-grid .format-card:last-child', (el) => el.focus());
     await page.keyboard.press('Enter');
     await settle();
-    const beforeSize = await segmentedRowButtons('Page size');
+    const beforeMode = await segmentedRowButtons('Pages');
     assert(
-      beforeSize.find((b) => b.label === 'A4')?.pressed === 'true' &&
-        beforeSize.find((b) => b.label === 'A4')?.selected,
-      'A4 starts pressed and .is-selected',
+      beforeMode.find((b) => b.label === 'Single page')?.pressed === 'true' &&
+        beforeMode.find((b) => b.label === 'Single page')?.selected,
+      'Single page starts pressed and .is-selected',
     );
     assert(
-      beforeSize.find((b) => b.label === 'Letter')?.pressed === 'false',
-      'Letter starts unpressed',
+      beforeMode.find((b) => b.label === 'Multiple pages')?.pressed === 'false',
+      'Multiple pages starts unpressed',
+    );
+    const beforeSize = await segmentedRowButtons('Page size');
+    assert(
+      beforeSize.find((b) => b.label === 'Full')?.pressed === 'true' &&
+        beforeSize.find((b) => b.label === 'Full')?.selected,
+      'Full starts pressed and .is-selected with single page',
+    );
+    await selectPdfMultiPage(page);
+    await settle();
+    const afterMode = await segmentedRowButtons('Pages');
+    assert(
+      afterMode.find((b) => b.label === 'Multiple pages')?.pressed === 'true' &&
+        afterMode.find((b) => b.label === 'Multiple pages')?.selected,
+      'Multiple pages flips to pressed and .is-selected',
+    );
+    const multiSize = await segmentedRowButtons('Page size');
+    assert(
+      multiSize.find((b) => b.label === 'A4')?.pressed === 'true' &&
+        multiSize.find((b) => b.label === 'Full')?.disabled === true,
+      'switching to multiple pages selects A4 and disables Full',
     );
     await page.evaluate((label) => {
       const row = [...document.querySelectorAll('.modal-row')].find(

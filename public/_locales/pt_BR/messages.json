@@ -1804,7 +1804,7 @@
     "description": "Editor export dialog: the PDF format card’s name."
   },
   "editorFormatPdfHint": {
-    "message": "Documento · várias páginas",
+    "message": "Documento · uma página",
     "description": "Editor export dialog: the PDF format card’s hint."
   },
   "editorScale": {
@@ -1856,6 +1856,18 @@
   "editorPageSize": {
     "message": "Tamanho da página",
     "description": "Editor export dialog: the PDF page-size field label."
+  },
+  "editorPdfPageMode": {
+    "message": "Páginas",
+    "description": "Editor export dialog: the PDF single-page / multi-page field label."
+  },
+  "editorPdfSinglePage": {
+    "message": "Uma página",
+    "description": "Editor export dialog: PDF option for one page sized to the whole capture."
+  },
+  "editorPdfMultiPages": {
+    "message": "Várias páginas",
+    "description": "Editor export dialog: PDF option for splitting the capture across pages."
   },
   "editorA4": {
     "message": "A4",

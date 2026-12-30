@@ -1804,7 +1804,7 @@
     "description": "Editor export dialog: the PDF format card’s name."
   },
   "editorFormatPdfHint": {
-    "message": "Документ · много страниц",
+    "message": "Документ · одна страница",
     "description": "Editor export dialog: the PDF format card’s hint."
   },
   "editorScale": {
@@ -1856,6 +1856,18 @@
   "editorPageSize": {
     "message": "Размер страницы",
     "description": "Editor export dialog: the PDF page-size field label."
+  },
+  "editorPdfPageMode": {
+    "message": "Страницы",
+    "description": "Editor export dialog: the PDF single-page / multi-page field label."
+  },
+  "editorPdfSinglePage": {
+    "message": "Одна страница",
+    "description": "Editor export dialog: PDF option for one page sized to the whole capture."
+  },
+  "editorPdfMultiPages": {
+    "message": "Несколько страниц",
+    "description": "Editor export dialog: PDF option for splitting the capture across pages."
   },
   "editorA4": {
     "message": "A4",

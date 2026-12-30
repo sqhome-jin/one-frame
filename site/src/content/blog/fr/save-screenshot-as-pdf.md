@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Pour enregistrer une capture en PDF dans One Frame, ouvrez-la dans l’éditeur, cliquez sur **Enregistrer l’image** pour ouvrir la boîte **Exporter**, puis sélectionnez **PDF**. Le bouton **PDF** de la barre du haut en enregistre un en un seul clic avec vos réglages PDF enregistrés : A4, portrait et plusieurs pages, tant que vous ne les modifiez pas dans la boîte de dialogue. Choisissez une seule page image, une mise en page A4 ou Letter, ou un export sur plusieurs pages selon la façon dont le document sera lu.
+Pour enregistrer une capture en PDF dans One Frame, ouvrez-la dans l’éditeur, cliquez sur **Enregistrer l’image** pour ouvrir la boîte **Exporter**, puis sélectionnez **PDF**. Le bouton **PDF** de la barre du haut en enregistre un en un seul clic avec vos réglages PDF enregistrés : une seule page à la taille de l’image, tant que vous ne les modifiez pas dans la boîte de dialogue. Choisissez une seule page image, une mise en page A4 ou Letter, ou un export sur plusieurs pages selon la façon dont le document sera lu.
 
 ## Capturer et préparer la capture
 
