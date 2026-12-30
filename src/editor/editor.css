@@ -1585,7 +1585,8 @@ body {
   grid-template-columns: repeat(4, 1fr);
   gap: var(--s-1);
 }
-.look-btn {
+.look-btn,
+.choice-btn {
   position: relative;
   height: 26px;
   padding: 0 var(--s-1);
@@ -1600,18 +1601,22 @@ body {
     border-color var(--dur-fast) var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
 }
-.look-btn:hover {
+.look-btn:hover,
+.choice-btn:hover {
   background: var(--surface-2);
 }
-.look-btn:active {
+.look-btn:active,
+.choice-btn:active {
   transform: scale(0.98);
 }
-.look-btn[aria-pressed='true'] {
+.look-btn[aria-pressed='true'],
+.choice-btn[aria-pressed='true'] {
   background: var(--accent-subtle);
   border-color: var(--accent);
   color: var(--accent-ink);
 }
-.look-btn:focus-visible {
+.look-btn:focus-visible,
+.choice-btn:focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 1px;
 }
@@ -1708,6 +1713,7 @@ body {
     animation-duration: 1.4s;
   }
   .look-btn,
+  .choice-btn,
   .width-btn,
   .shape-btn,
   .zoom-trigger,
@@ -1765,6 +1771,7 @@ body {
 @media (forced-colors: active) {
   .tool-btn.is-active,
   .look-btn[aria-pressed='true'],
+  .choice-btn[aria-pressed='true'],
   .width-btn[aria-pressed='true'],
   .shape-btn[aria-pressed='true'],
   .segmented-btn.is-selected,

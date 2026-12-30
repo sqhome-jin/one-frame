@@ -180,14 +180,14 @@ export function BeautifyMenu(props: BeautifyMenuProps) {
             <span class="stylebar-label">{t('editorFrameStyle')}</span>
             <div class="frame-styles looks">
               <button
-                class="look-btn"
+                class="choice-btn"
                 aria-pressed={f.style === 'border'}
                 onClick={() => pickStyle('border')}
               >
                 {t('editorFrameStyleBorder')}
               </button>
               <button
-                class="look-btn"
+                class="choice-btn"
                 aria-pressed={f.style === 'browser'}
                 onClick={() => pickStyle('browser')}
               >
@@ -205,7 +205,7 @@ export function BeautifyMenu(props: BeautifyMenuProps) {
               {FRAME_WIDTHS.map((w) => (
                 <button
                   key={w.id}
-                  class="look-btn"
+                  class="choice-btn"
                   aria-pressed={f.padding === w.padding}
                   onClick={() => props.onChange({ padding: w.padding, enabled: true })}
                 >
