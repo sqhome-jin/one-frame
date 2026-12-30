@@ -1,0 +1,253 @@
+/* One Frame · macrostructure: macOS-native App · tone: Quiet · anchor hue: system blue
+ * Shared source of truth for extension chrome; see docs/design/one-page-design-system.md.
+ * npm run tokens generates design-tokens.ts for canvas consumers.
+ * Keep theme colors in hex: the canvas generator and contrast tests consume them.
+ * --text-1/2/3 are body inks; --accent-ink is the accessible action ink.
+ * --border is a control edge (3:1); --rule is a decorative divider.
+ * --danger-ink also labels warning tints. Brand hues are non-text marks.
+ * Canvas ink, swatches and frame presets remain independent of the UI theme.
+ */
+
+/* @tokens base */
+:root {
+  /* spacing */
+  --s-05: 2px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+
+  /* radius — continuous curvature: 10px controls, 12px groups, 20/22px panels */
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 22px;
+  --r-full: 9999px;
+
+  /* shadows — macOS two-layer soft elevation */
+  --sh-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --sh-md: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.1);
+  --sh-lg: 0 2px 8px rgba(0, 0, 0, 0.1), 0 16px 40px rgba(0, 0, 0, 0.16);
+
+  /* families */
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  /* lightweight material: surfaces keep a solid --surface-* fallback */
+  --hairline: 0.5px solid var(--rule);
+  --material-blur: blur(20px) saturate(180%);
+
+  /*
+   * Type scale: 11px, x1.125 a step, rounded to the px grid (11, 12.375, 13.92,
+   * 15.66, 17.62, 19.82). The 15.66 rung has no name here: the site orders
+   * --fs-md below --fs-base, so naming a rung above --fs-base "md" would invert
+   * that reading for anyone working across both trees. --fs-2xl carries the
+   * setup hero at its shipped 24px, off the ratio.
+   */
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 14px;
+  --fs-lg: 18px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 32px;
+
+  /* motion — --ease-out is the cubic-bezier form of the CSS ease-out keyword */
+  --dur-fast: 120ms;
+  --dur-mid: 150ms;
+  --dur-slow: 250ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /*
+   * Breakpoints. A CSS custom property cannot appear in a @media condition
+   * ("@media (max-width: var(--bp-sm))" is invalid and never matches), so
+   * these have no CSS caller — every "@media (max-width: ...)" in the four
+   * surface stylesheets spells the number out literally instead. These two
+   * tokens are the canonical values that every one of those literals must
+   * equal; tests/unit/breakpoint-guard.test.ts reads them off the generated
+   * src/shared/design-tokens.ts and fails on any stylesheet width that
+   * disagrees, so the numbers cannot drift even though var() can't enforce it.
+   *   --bp-sm  a two-column grid (the shortcut sheet, the setup feature grid)
+   *            stacks to one column below this.
+   *   --bp-md  the recorder's fixed-width settings rail stacks below the
+   *            stage instead of beside it below this.
+   */
+  --bp-sm: 480px;
+  --bp-md: 768px;
+
+  /*
+   * Canvas ink. Painted onto image pixels (annotation marks, the JPEG export
+   * background, the beautify-frame shadow plate), so it never follows the UI
+   * theme. This group and the frame group below have no CSS callers by
+   * design: only canvas code reads them, through the generated module. They
+   * are live, not dead.
+   *
+   * The plate/checkerboard/hairline drawn around a frame-less preview and the
+   * selection outline are UI chrome, not ink: canvas.ts reads them straight
+   * off --surface-1/--surface-3/--rule (getComputedStyle, live per paint, so
+   * a theme flip repaints them) and annotations.ts's selection outline uses
+   * fixed max-contrast literals instead of a token, since it has to survive
+   * arbitrary image pixels rather than follow either theme. Neither reaches
+   * an exported image — see canvas.ts's render() vs composeFinal().
+   */
+  --canvas-paper: #ffffff;
+  --canvas-mark: #ffffff;
+  --canvas-mark-ink: #1d1d1f;
+  --canvas-redact: #111318;
+
+  /*
+   * Annotation swatches. These are the product, not the chrome: they land on
+   * the user's screenshot, so they keep their values in both themes. The
+   * screen-reader name for each one lives beside it in src/editor/palette.ts.
+   */
+  --swatch-red: #ff3b30;
+  --swatch-orange: #ff9500;
+  --swatch-yellow: #ffcc00;
+  --swatch-green: #34c759;
+  --swatch-blue: #0071e3;
+  --swatch-purple: #af52de;
+  --swatch-white: #ffffff;
+  --swatch-black: #1d1d1f;
+
+  /* Beautify frame backgrounds, one gradient pair each. */
+  --frame-ink-from: #2b303b;
+  --frame-ink-to: #12141a;
+  --frame-coral-from: #ff7a59;
+  --frame-coral-to: #e0326b;
+  --frame-dusk-from: #4c3a8f;
+  --frame-dusk-to: #1e1b3a;
+  --frame-mint-from: #37d2a8;
+  --frame-mint-to: #0f8f8f;
+  --frame-sand-from: #f7d08a;
+  --frame-sand-to: #dd8a5b;
+  --frame-sky-from: #8fc4ff;
+  --frame-sky-to: #3f7ae0;
+}
+
+/* @tokens light */
+:root,
+:root[data-theme='light'] {
+  --surface-1: #ffffff;
+  --surface-2: #f5f5f7;
+  --surface-3: #e8e8ed;
+  --stage-bg: #efeff4;
+  --text-1: #1d1d1f;
+  --text-2: #48484a;
+  --text-2-strong: var(--text-1);
+  --text-3: #59595d;
+  --accent: #0071e3;
+  --accent-fill: #0071e3;
+  --accent-ink: #0066cc;
+  --accent-ink-hover: #0059b3;
+  --accent-ink-pressed: #004b99;
+  --accent-subtle: #e5f1ff;
+  --on-accent: #ffffff;
+  --border: #86868b;
+  --border-strong: #6e6e73;
+  --rule: #d2d2d7;
+  --border-focus: #0071e3;
+  --ring-selected: #0066cc;
+  --danger: #c9251e;
+  --danger-ink: #98201c;
+  --success: #1a6e2e;
+  --warning: #ff9f0a;
+  /* translucent hover for ghost (transparent-background) buttons */
+  --hover-overlay: rgba(0, 0, 0, 0.05);
+  /* translucent materials — always paired with a solid --surface-* fallback */
+  --material-popover: rgba(255, 255, 255, 0.82);
+  --material-sidebar: rgba(245, 245, 247, 0.86);
+  --inner-highlight: rgba(255, 255, 255, 0.72);
+
+  --brand-blue: #007aff;
+  --brand-red: #ff3b30;
+  --brand-yellow: #ff9f0a;
+  --brand-green: #34c759;
+}
+
+/* @tokens dark */
+:root[data-theme='dark'] {
+  --surface-1: #1c1c1e;
+  --surface-2: #2c2c2e;
+  --surface-3: #3a3a3c;
+  --stage-bg: #141416;
+  --text-1: #f5f5f7;
+  --text-2: #d1d1d6;
+  --text-2-strong: var(--text-1);
+  --text-3: #c7c7cc;
+  --accent: #0a84ff;
+  --accent-fill: #0a6ed1;
+  --accent-ink: #66b2ff;
+  --accent-ink-hover: #85c4ff;
+  --accent-ink-pressed: #a3d4ff;
+  --accent-subtle: #1b3a5c;
+  --on-accent: #062e6f;
+  --border: #8e8e93;
+  --border-strong: #a1a1a6;
+  --rule: #3f3f44;
+  --border-focus: #0a84ff;
+  --ring-selected: #66b2ff;
+  --danger: #ff6961;
+  --danger-ink: #ffd6d0;
+  --success: #30d158;
+  --warning: #ffd60a;
+  --hover-overlay: rgba(255, 255, 255, 0.09);
+  --material-popover: rgba(28, 28, 30, 0.84);
+  --material-sidebar: rgba(44, 44, 46, 0.86);
+  --inner-highlight: rgba(255, 255, 255, 0.08);
+
+  --brand-blue: #0a84ff;
+  --brand-red: #ff453a;
+  --brand-yellow: #ffd60a;
+  --brand-green: #30d158;
+}
+
+/*
+ * Honour the OS preference when no explicit theme is set: repeat the dark
+ * values from the @tokens dark block above. The generator merges repeats of
+ * the same group and throws if they disagree (scripts/gen-design-tokens.mjs),
+ * so this copy cannot drift from the one above. Guarded against
+ * [data-theme='light'] so an explicit light choice still wins over OS dark;
+ * :root[data-theme='dark'] above already wins over OS light unconditionally,
+ * needing no guard here.
+ */
+@media (prefers-color-scheme: dark) {
+  /* @tokens dark */
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --surface-1: #1c1c1e;
+    --surface-2: #2c2c2e;
+    --surface-3: #3a3a3c;
+    --stage-bg: #141416;
+    --text-1: #f5f5f7;
+    --text-2: #d1d1d6;
+    --text-2-strong: var(--text-1);
+    --text-3: #c7c7cc;
+    --accent: #0a84ff;
+    --accent-fill: #0a6ed1;
+    --accent-ink: #66b2ff;
+    --accent-ink-hover: #85c4ff;
+    --accent-ink-pressed: #a3d4ff;
+    --accent-subtle: #1b3a5c;
+    --on-accent: #062e6f;
+    --border: #8e8e93;
+    --border-strong: #a1a1a6;
+    --rule: #3f3f44;
+    --border-focus: #0a84ff;
+    --ring-selected: #66b2ff;
+    --danger: #ff6961;
+    --danger-ink: #ffd6d0;
+    --success: #30d158;
+    --warning: #ffd60a;
+    --hover-overlay: rgba(255, 255, 255, 0.09);
+    --material-popover: rgba(28, 28, 30, 0.84);
+    --material-sidebar: rgba(44, 44, 46, 0.86);
+    --inner-highlight: rgba(255, 255, 255, 0.08);
+
+    --brand-blue: #0a84ff;
+    --brand-red: #ff453a;
+    --brand-yellow: #ffd60a;
+    --brand-green: #30d158;
+  }
+}

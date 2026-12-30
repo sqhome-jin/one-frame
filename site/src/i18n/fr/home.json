@@ -1,0 +1,145 @@
+{
+  "meta": {},
+  "hero": {
+    "note": "Gratuit et open source",
+    "title1": "Captures de page entière.",
+    "title2": "Tout en local. Confidentiel. Simple à utiliser.",
+    "viewOnGithub": "Voir sur GitHub",
+    "tablistLabel": "Les écrans de l’extension"
+  },
+  "tabs": {
+    "capture": {
+      "label": "Capturer",
+      "alt": "Le popup One Frame ouvert sur une page web dans Chrome et, à côté, le PNG de la page entière, de l’en-tête au pied de page."
+    },
+    "annotate": {
+      "label": "Annoter",
+      "alt": "L’éditeur One Frame avec sa barre d’outils, sa palette de couleurs et ses réglages de trait, montrant une capture de page entière d’opentechcheck.com avec un cadre et une flèche dessinés dessus."
+    },
+    "export": {
+      "label": "Exporter",
+      "alt": "La boîte d’export de l’éditeur One Frame, avec PNG sélectionné, JPEG, WebP et PDF à côté, une ligne d’échelle, un champ de largeur et un champ de nom de fichier."
+    },
+    "record": {
+      "label": "Enregistrer",
+      "alt": "L’enregistreur One Frame avec une page enregistrée dans l’aperçu, les réglages de curseur et de volume de l’onglet, et une chronologie avec deux blocs de zoom 2x."
+    },
+    "cli": {
+      "label": "CLI & MCP",
+      "short": "CLI"
+    }
+  },
+  "term": {
+    "commentShot": "# Capturer une page entière",
+    "commentServe": "# Démarrer le serveur MCP local",
+    "commentConfig": "# Configurer un client compatible avec les serveurs MCP locaux"
+  },
+  "proof": {
+    "ariaLabel": "En chiffres",
+    "users": "{n} utilisateurs sur le Chrome Web Store",
+    "npm": "{n} téléchargements sur npm",
+    "mit": "Licence MIT",
+    "offline": "Fonctionne hors ligne"
+  },
+  "quartet": [
+    {
+      "title": "Capturez une page ou une zone",
+      "body": "Capturez une page entière, la zone visible ou une zone sélectionnée. Utilisez la barre d’outils, le menu du clic droit ou un raccourci clavier."
+    },
+    {
+      "title": "Modifiez avant de partager",
+      "body": "Ajoutez des flèches, des formes et du texte. Recadrez la capture, copiez-la dans le presse-papiers ou exportez-la en PNG, JPEG, WebP ou PDF."
+    },
+    {
+      "title": "Enregistrez un onglet du navigateur",
+      "body": "Enregistrez un onglet dans Chrome, zoomez sur les clics et coupez la vidéo avant de l’exporter en MP4 ou en WebM."
+    },
+    {
+      "title": "Traitez tout en local",
+      "body": "La capture, la modification et l’export s’exécutent sur votre appareil. L’extension ne téléverse ni vos captures ni vos enregistrements et ne suit pas votre utilisation."
+    }
+  ],
+  "privacy": {
+    "eyebrow": "Confidentialité",
+    "heading": "Vos captures restent sur votre appareil.",
+    "lede": "Les captures, les enregistrements et les modifications sont stockés dans votre navigateur. Nous ne les recevons pas. Aucun compte n’est requis et l’extension ne contient ni outil d’analyse d’utilisation ni télémétrie. L’accès aux sites web est accordé lors de l’utilisation ; un accès plus large pour enregistrer sur plusieurs sites est facultatif.",
+    "receipt": [
+      {
+        "k": "Compte",
+        "v": "Aucun"
+      },
+      {
+        "k": "Téléversement",
+        "v": "Aucun"
+      },
+      {
+        "k": "Télémétrie",
+        "v": "Aucune"
+      },
+      {
+        "k": "Filigrane",
+        "v": "Aucun"
+      },
+      {
+        "k": "Autorisations d’hôte à l’installation",
+        "v": "Aucune"
+      },
+      {
+        "k": "Licence",
+        "v": "MIT"
+      }
+    ],
+    "installFold": "Autorisations demandées à l’installation",
+    "recordFold": "Autorisations facultatives pour l’enregistrement",
+    "micFine": "Votre navigateur demande votre autorisation avant d’activer le microphone ou la caméra. Le son et la vidéo sont traités en local.",
+    "moreFine": "Consultez la <a href=\"/privacy/\">politique de confidentialité</a> complète pour en savoir plus sur le stockage et les autorisations.",
+    "compareLine": "Comparer One Frame, GoFullPage et FullPage Capture"
+  },
+  "cli": {
+    "eyebrow": "Pour les développeurs",
+    "heading": "Capturez des pages avec",
+    "headingMuted": "des scripts et des agents IA.",
+    "name": "<code>one-frame</code> sur npm",
+    "bullets": [
+      "Un outil séparé et facultatif pour les scripts et les agents IA",
+      "Utilise votre installation locale de Chrome",
+      "S’exécute en local sans service de capture hébergé",
+      "Fournit <code>capture_screenshot</code> aux clients compatibles avec les serveurs MCP locaux"
+    ],
+    "labelShot": "Capturer une page entière",
+    "labelConfig": "Configuration du serveur MCP local",
+    "useCasesHeading": "Intégrez les captures à votre travail",
+    "useCases": [
+      {
+        "title": "Documentez les incidents",
+        "body": "Capturez des tableaux de bord et des pages de statut pour vos rapports d’incident, procédures d’exploitation et bilans après incident. Lancez les captures depuis un script ou un client MCP connecté."
+      },
+      {
+        "title": "Capturez des pages en CI",
+        "body": "Ajoutez des captures à votre pipeline de build pour la documentation, les notes de version et les comparaisons visuelles. Chrome doit être présent dans votre environnement CI."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "heading": "Questions fréquentes",
+    "moreFine": "Retrouvez d’autres réponses et les limites connues sur la <a href=\"/support/\">page d’assistance</a>."
+  },
+  "cta": {
+    "heading": "Prenez votre première capture",
+    "steps": [
+      {
+        "title": "Ajoutez l’extension à votre navigateur",
+        "body": "Installez One Frame depuis le Chrome Web Store ou Firefox Add-ons. Aucun compte n’est nécessaire."
+      },
+      {
+        "title": "Capturez une page",
+        "body": "Cliquez sur l’icône de l’extension pour capturer la page entière. Faites un clic droit pour capturer la zone visible ou une zone sélectionnée."
+      },
+      {
+        "title": "Modifiez et enregistrez",
+        "body": "Ajoutez des annotations, puis copiez la capture ou enregistrez une image ou un PDF. Les exports sont sans filigrane."
+      }
+    ]
+  }
+}

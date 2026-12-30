@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "ariaPrimary": "Primary",
+    "skipToContent": "Skip to content",
+    "addToChrome": "Add to Chrome",
+    "docs": "Docs",
+    "support": "Support",
+    "roadmap": "Roadmap",
+    "github": "GitHub",
+    "cloud": "Cloud",
+    "installForChrome": "Add to Chrome",
+    "sendToComputer": "Send to computer",
+    "linkCopied": "Link copied"
+  },
+  "footer": {
+    "tagline": "Free, open-source screenshots for Chrome and Chromium browsers.",
+    "productHead": "Product",
+    "projectHead": "Project",
+    "docs": "Docs",
+    "roadmap": "Roadmap",
+    "supportFaq": "Support & FAQ",
+    "github": "GitHub",
+    "cloud": "OpenScreenShot Cloud",
+    "mitLicense": "MIT License",
+    "privacy": "Privacy",
+    "languageLabel": "Language",
+    "compare": "Compare"
+  },
+  "meta": {
+    "ogDefaultAlt": "One Frame: full-page screenshots and annotation for Chrome and Chromium browsers. Free and open source, with local processing."
+  },
+  "breadcrumbHome": "Home",
+  "permissionTable": {
+    "permission": "Permission",
+    "why": "Why it is needed",
+    "when": "When it is requested"
+  }
+}

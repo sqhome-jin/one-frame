@@ -1,0 +1,39 @@
+node_modules
+dist
+*.zip
+*.crx
+*.log
+.DS_Store
+.env
+.vite
+coverage
+
+# generated extension icons (produced by scripts/generate-icons.mjs)
+public/icons/
+# generated site output (produced by `npm run site:build` from site/)
+/site-dist/
+# Astro's local build cache
+site/.astro/
+# Real screenshots of dist/, rebuilt fresh by scripts/shots/render.mjs on
+# every run — scratch space for the poster HTML, not an output in itself.
+scripts/shots/captures/
+# Pi session logs
+pi-session-*.html
+.gstack/
+.wrangler/
+.worktrees/
+.superpowers/
+agent_docs/
+
+tmp
+
+web-ext-artifacts/
+*.xpi
+
+# Refresh token written by scripts/cws-token.mjs. Do not commit it.
+cws-refresh-token.txt
+
+# Python browser-test environments and bytecode
+.venv/
+__pycache__/
+*.py[cod]

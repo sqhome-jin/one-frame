@@ -1,0 +1,184 @@
+{
+  "extName": {
+    "message": "Tam Sayfa Ekran Görüntüsü ve Ekran Kaydedici - One Frame",
+    "description": "Extension name shown in Chrome UI."
+  },
+  "extDesc": {
+    "message": "Tek tıkla tam sayfa ekran görüntüsü. Açık kaynak, %100 gizli, hesap yok, yükleme yok.",
+    "description": "Extension description shown in the Chrome Web Store and extensions page."
+  },
+  "modeFullPage": {
+    "message": "Tam sayfa",
+    "description": "Capture mode: capture the entire scrolling page."
+  },
+  "modeFullPageSub": {
+    "message": "Kaydırılan sayfanın tamamını yakala",
+    "description": "Subtitle for the Full Page capture mode."
+  },
+  "modeVisible": {
+    "message": "Görünen alan",
+    "description": "Capture mode: capture what is currently visible."
+  },
+  "modeVisibleSub": {
+    "message": "Şu anda gördüğünüz",
+    "description": "Subtitle for the Visible Area capture mode."
+  },
+  "modeRegion": {
+    "message": "Seçili bölge",
+    "description": "Capture mode: capture a user-dragged region."
+  },
+  "modeRegionSub": {
+    "message": "Seçmek için tıklayıp sürükleyin",
+    "description": "Subtitle for the Selected Region capture mode."
+  },
+  "modeElement": {
+    "message": "Öğeyi yakala",
+    "description": "Capture mode: capture a single page element."
+  },
+  "modeElementSub": {
+    "message": "Kart, grafik, resim veya tablo seçin",
+    "description": "Subtitle for the element capture mode."
+  },
+  "elementPickerTitle": {
+    "message": "Bir öğeyi yakala",
+    "description": "Element picker: heading."
+  },
+  "elementPickerInstructions": {
+    "message": "Seçmek için üzerine gelin · ↑ Daha büyük · ↓ Daha küçük · ←/→ Diğer öğeler · Enter Yakala · Esc İptal",
+    "description": "Element picker: pointer and keyboard instructions."
+  },
+  "elementPickerEmpty": {
+    "message": "Bir öğenin üzerine gelin veya seçmek için ←/→ tuşlarını kullanın.",
+    "description": "Element picker: hint when no element is selected."
+  },
+  "elementPickerClipped": {
+    "message": "Bu öğe tamamen görünmüyor. Görünür hale getirmek için kaydırın veya tam sayfayı yakalayın.",
+    "description": "Element picker: warning when the selected element is not fully visible."
+  },
+  "elementPickerCapture": {
+    "message": "Yakala",
+    "description": "Element picker: button to capture the selected element."
+  },
+  "elementPickerFullPage": {
+    "message": "Tam sayfayı yakala",
+    "description": "Element picker: button to capture the full page instead."
+  },
+  "elementPickerCancel": {
+    "message": "İptal",
+    "description": "Element picker: button to cancel selection."
+  },
+  "elementPickerLarger": {
+    "message": "Daha büyük alan",
+    "description": "Element picker: button to select a larger containing element."
+  },
+  "elementPickerSmaller": {
+    "message": "Daha küçük alan",
+    "description": "Element picker: button to select a smaller nested element."
+  },
+  "settingsTitle": {
+    "message": "Ayarlar",
+    "description": "Settings panel heading."
+  },
+  "repeatLastRegion": {
+    "message": "Son bölgeyi tekrarla",
+    "description": "Footer link and context menu item that re-captures the previous region selection."
+  },
+  "expressLabel": {
+    "message": "Tek tıkla Express modu",
+    "description": "Name of the one-click express setting: the Settings card, the editor status bar switch, and the icon context-menu checkbox."
+  },
+  "expressHint": {
+    "message": "Her seferinde Tam sayfa, Görünen alan veya Seçili bölge seçmek için kapatın.",
+    "description": "Hint shown under the express row when express mode is on."
+  },
+  "editorExpressOn": {
+    "message": "Tek tıkla Express modu açık.",
+    "description": "Editor status bar, bold: express mode is on. settingsExpressHint follows it."
+  },
+  "editorExpressOff": {
+    "message": "Tek tıkla Express modu kapalı.",
+    "description": "Editor status bar, bold: express mode is off."
+  },
+  "editorExpressOffHint": {
+    "message": "Yakalamadan önceki onayı atlamak için açın.",
+    "description": "Editor status bar, after editorExpressOff: asks the user to turn express mode on."
+  },
+  "settingsExpressHint": {
+    "message": "Araç çubuğu simgesine tek tıklama tam sayfayı yakalar. Her seferinde mod seçmek için kapatın.",
+    "description": "Explains one-click express mode under its switch in Settings, and in the editor status bar when it is on."
+  },
+  "expressMigratedNote": {
+    "message": "Simgeye tıklamak artık tam sayfayı yakalıyor. Diğer modlar için sağ tıklayın.",
+    "description": "One-time editor note after the update that made a toolbar click capture the full page."
+  },
+  "setupPinTitle": {
+    "message": "One Frame'ı sabitleyin",
+    "description": "Popup: nudge to pin the extension, shown while it is not on the toolbar."
+  },
+  "setupPinSub": {
+    "message": "Yukarıdaki 🧩 simgesine, ardından One Frame yanındaki 📌 simgesine tıklayın.",
+    "description": "Popup: how to pin — the puzzle menu sits directly above the popup."
+  },
+  "editorCopyIdle": {
+    "message": "Kopyala",
+    "description": "Editor topbar: the Copy button’s resting label."
+  },
+  "editorMarkup": {
+    "message": "Düzenle",
+    "description": "Editor topbar (View mode): button that opens the Markup chrome."
+  },
+  "editorFitHint": {
+    "message": "Pencereye sığdırıldı. Tam boyutta görmek için kaydırın veya yakınlaştırın.",
+    "description": "Editor: one-time note when a capture opens fitted well below actual size."
+  },
+  "editorSaveImage": {
+    "message": "Görseli kaydet",
+    "description": "Editor topbar: label on the primary Save image button (opens the export dialog)."
+  },
+  "editorPdfLabel": {
+    "message": "PDF",
+    "description": "Editor topbar: label on the one-click PDF export button."
+  },
+  "errNoTab": {
+    "message": "Etkin sekme bulunamadı.",
+    "description": "Capture error: no active tab."
+  },
+  "errProtectedPage": {
+    "message": "Bu korumalı sayfanın ekran görüntüsü alınamaz.",
+    "description": "Capture error: browser-protected page."
+  },
+  "errFileAccess": {
+    "message": "Yerel dosyaları yakalamak için bu uzantının ayrıntılarında \"Dosya URL'lerine erişime izin ver\" seçeneğini açın.",
+    "description": "Capture error: a file:// page while Chrome's \"Allow access to file URLs\" toggle is off. Quote Chrome's own label for that toggle in this locale."
+  },
+  "errBlankPage": {
+    "message": "Bu sayfada kaydırılabilir içerik yok.",
+    "description": "Capture error: nothing scrollable to capture."
+  },
+  "errTooLarge": {
+    "message": "Bu sayfa 6 görüntüye bölündüğünde bile çok uzun ($PX$ px). Görünen alanı veya bölge modunu deneyin.",
+    "description": "Capture error: page taller than one canvas. $PX$ is the height in device pixels.",
+    "placeholders": {
+      "px": {
+        "content": "$1",
+        "example": "35000"
+      }
+    }
+  },
+  "errNoRegion": {
+    "message": "Kayıtlı bölge bu ekrana sığmıyor — önce bir bölge seçin.",
+    "description": "Capture error: repeat-last-region with no region that fits."
+  },
+  "errClipboard": {
+    "message": "Ekran görüntüsü panoya kopyalanamadı.",
+    "description": "Quick-action error: clipboard write failed."
+  },
+  "errSave": {
+    "message": "Ekran görüntüsü diske kaydedilemedi.",
+    "description": "Quick-action error: disk save failed."
+  },
+  "errUnknown": {
+    "message": "Yakalama beklenmedik şekilde başarısız oldu.",
+    "description": "Capture error: unexpected failure."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "ariaPrimary": "Основная",
+    "skipToContent": "Перейти к содержимому",
+    "addToChrome": "Добавить в Chrome",
+    "docs": "Документация",
+    "support": "Поддержка",
+    "roadmap": "Дорожная карта",
+    "github": "GitHub",
+    "cloud": "Cloud",
+    "installForChrome": "Добавить в Chrome",
+    "sendToComputer": "Отправить на компьютер",
+    "linkCopied": "Ссылка скопирована"
+  },
+  "footer": {
+    "productHead": "Продукт",
+    "projectHead": "Проект",
+    "docs": "Документация",
+    "roadmap": "Дорожная карта",
+    "supportFaq": "Поддержка и FAQ",
+    "github": "GitHub",
+    "cloud": "OpenScreenShot Cloud",
+    "mitLicense": "Лицензия MIT",
+    "privacy": "Конфиденциальность",
+    "languageLabel": "Язык",
+    "compare": "Сравнение"
+  },
+  "meta": {},
+  "breadcrumbHome": "Главная",
+  "permissionTable": {
+    "permission": "Разрешение",
+    "why": "Зачем оно нужно",
+    "when": "Когда запрашивается"
+  }
+}

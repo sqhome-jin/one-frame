@@ -1,0 +1,1581 @@
+/* One Frame · genre: macOS-native · macrostructure: Popover · design-system: docs/design/one-page-design-system.md */
+/*
+ * Popup and Settings surface styles. Design tokens (spacing, radius, shadows,
+ * typography, light/dark themes) live in src/shared/tokens.css and are shared
+ * with the editor. This file only holds popup surface styles: grouped list rows,
+ * a segmented delay picker, and System Settings' rail + grouped cards.
+ */
+
+@import '../shared/tokens.css';
+@import '../shared/controls.css';
+@import '../shared/ui.css';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: 1.45;
+  color: var(--text-1);
+  background: var(--surface-1);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- App shell ---- */
+/* Toolbar popups start with a narrow viewport while Chrome measures their
+   content. Give the document an intrinsic width before applying viewport caps.
+   The standalone settings page keeps its responsive document width. */
+body:has(.app:not(.app-settings-page)) {
+  width: 340px;
+}
+
+body:has(.app-settings-page) {
+  background: var(--surface-2);
+}
+
+.app {
+  width: 340px;
+  max-width: 100vw;
+  padding: var(--s-3) var(--s-4) var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  box-shadow: inset 0 1px 0 var(--inner-highlight);
+}
+
+/* Lightweight native material where the compositor supports it; the solid
+   --surface-* above stays underneath as the fallback. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .app:not(.app-settings-page) {
+    background: var(--material-popover);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
+}
+
+/* ---- Header ---- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  padding-bottom: var(--s-1);
+  box-shadow: inset 0 -1px 0 var(--rule);
+}
+
+/* Groups the History and Settings icon buttons as .header's one right-hand
+   child, so .header's space-between still reads as two things (brand, the
+   button group) rather than spreading a third child out across the row. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.brand-mark {
+  display: inline-flex;
+}
+
+.brand-name {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Override of the shared 32px ghost from ui.css: the header buttons want a
+   quieter resting colour and a tight slot beside the brand. */
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+}
+
+.icon-btn:hover {
+  color: var(--text-1);
+}
+
+/* ---- Capture mode cards: grouped list rows ---- */
+.modes {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  overflow: hidden;
+}
+
+.mode-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 60px;
+  padding: var(--s-2) var(--s-3);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--rule);
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--dur-mid) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-mid) var(--ease-out);
+}
+
+.mode-card:last-child {
+  box-shadow: none;
+}
+
+.mode-card:hover {
+  background: var(--accent-subtle);
+}
+
+.mode-card:active {
+  transform: scale(0.99);
+}
+
+.mode-card:disabled,
+.mode-card[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.mode-card:disabled:hover,
+.mode-card[aria-disabled='true']:hover {
+  background: transparent;
+}
+
+.mode-card[data-busy='true'] {
+  opacity: 1;
+  background: var(--accent-subtle);
+}
+
+.mode-card:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+}
+
+/* Each mode gets a quiet rounded icon tile, like a System Settings row. */
+.mode-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  background: var(--accent-subtle);
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 var(--inner-highlight);
+  flex: 0 0 auto;
+  transition: color var(--dur-mid) var(--ease-out);
+}
+
+.modes .mode-card:nth-child(2) .mode-icon {
+  background: color-mix(in srgb, var(--brand-yellow) 30%, var(--surface-1));
+  color: var(--text-1);
+}
+
+.modes .mode-card:nth-child(3) .mode-icon {
+  background: color-mix(in srgb, var(--brand-green) 22%, var(--surface-1));
+  color: var(--text-1);
+}
+
+.mode-card:hover .mode-icon,
+.mode-card[data-busy='true'] .mode-icon {
+  color: var(--accent-ink);
+}
+
+.mode-card:disabled:hover .mode-icon,
+.mode-card[aria-disabled='true']:hover .mode-icon {
+  color: inherit;
+}
+
+.mode-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mode-title {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  transition: color var(--dur-mid) var(--ease-out);
+}
+
+.mode-card:hover .mode-title,
+.mode-card[data-busy='true'] .mode-title {
+  color: var(--accent-ink);
+}
+
+.mode-card:disabled:hover .mode-title,
+.mode-card[aria-disabled='true']:hover .mode-title {
+  color: inherit;
+}
+
+.mode-sub {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+/* Four capture modes must fit alongside recording in Chrome's 600px popup. */
+.app:has(> .modes),
+.app:has(> .section-head) {
+  gap: 6px;
+}
+
+.modes .mode-card {
+  min-height: 48px;
+  padding: var(--s-1) var(--s-2);
+  gap: var(--s-2);
+}
+
+.modes .mode-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.mode-card[data-testid='rec-start'] .mode-icon {
+  background: color-mix(in srgb, var(--brand-red) 14%, var(--surface-1));
+  color: var(--danger-ink);
+}
+
+.mode-title {
+  font-weight: 500;
+}
+
+/* ---- Recording row ---- */
+.rec-dot {
+  width: 8px;
+  height: 8px;
+  margin: 0 var(--s-1);
+  border-radius: var(--r-full);
+  background: var(--brand-red);
+  flex: 0 0 auto;
+  animation: oss-rec-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes oss-rec-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.rec-live {
+  cursor: default;
+  background: var(--accent-subtle);
+}
+
+.rec-live:hover {
+  background: var(--accent-subtle);
+}
+
+/* ---- Spinner ---- */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent);
+  border-top-color: transparent;
+  border-radius: var(--r-full);
+  flex: 0 0 auto;
+  animation: oss-spin 0.7s linear infinite;
+}
+
+@keyframes oss-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Progress bar (full-page capture) ---- */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+
+/* ---- Recording sources (independent toggles, so tags, never a seg) ---- */
+.rec-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rec-sources-label {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.chip-row {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.chip-toggle {
+  flex: 1;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-1);
+  box-shadow: inset 0 1px 0 var(--inner-highlight);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.chip-toggle:hover {
+  background: var(--surface-2);
+}
+
+.chip-toggle:active {
+  transform: scale(0.98);
+}
+
+.chip-toggle[aria-pressed='true'] {
+  background: var(--accent-subtle);
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+.chip-toggle:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ---- Divider & section heads ---- */
+/* No margin of its own: both callers sit in a gapped flex column, which
+   already spaces it on either side. */
+.divider {
+  height: 1px;
+  background: var(--rule);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+/* ---- Settings ---- */
+/* Settings keep a compact, scrollable layout in the toolbar popup. The
+   explicit settings URL adds the responsive full-tab shell below. */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-height: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+.settings-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.settings-label {
+  font-size: var(--fs-base);
+  font-weight: 500;
+  color: var(--text-1);
+  overflow-wrap: anywhere;
+}
+.settings-section {
+  margin-top: var(--s-1);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--text-2);
+}
+.section-head .settings-section {
+  margin-top: 0;
+}
+label.settings-row .settings-label {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.settings-hint {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+/* The one hint that is a filename, not a sentence. */
+.filename-preview {
+  font-family: var(--font-mono);
+}
+
+/* macOS segmented control: recessed track, raised selected segment. */
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+/* A seg whose buttons split the row's full width evenly. */
+.seg-fill {
+  display: flex;
+}
+.seg-fill .seg-btn {
+  flex: 1;
+}
+.seg-btn {
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: calc(var(--r-sm) - 2px);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.seg-btn:last-child {
+  border-right: none;
+}
+.seg-btn:hover:not(:disabled) {
+  color: var(--text-1);
+}
+.seg-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+/* A chosen segment is a position in a group: a raised, solid white/ink tile. */
+.seg-btn[aria-pressed='true'] {
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-weight: 600;
+  box-shadow:
+    var(--sh-sm),
+    inset 0 1px 0 var(--inner-highlight);
+}
+.seg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.seg-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+}
+
+.delay-pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.delay-label {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.seg-compact .seg-btn {
+  height: 24px;
+  padding: 0 8px;
+}
+
+.text-input {
+  height: 34px;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-1);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+.text-input:focus {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+.token-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.token-chip {
+  /* 24px floor for the pointer target: at 11px mono the padded chip lands
+     at 23px on Linux font metrics, and axe's target-size rule flags it. */
+  min-height: 24px;
+  min-width: 24px;
+  padding: var(--s-05) 6px;
+  border: none;
+  border-radius: calc(var(--r-sm) - 3px);
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.token-chip:hover {
+  background: var(--accent-subtle);
+  color: var(--accent-ink);
+}
+
+.token-chip:active {
+  transform: scale(0.98);
+}
+
+.token-chip:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-base);
+  color: var(--text-1);
+}
+.num-input {
+  width: 48px;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  text-align: right;
+}
+.num-input:disabled {
+  opacity: 0.45;
+}
+.num-input:focus {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+
+/* ---- Footer ---- */
+/*
+ * Four entries measure 283px of min-content against the panel's 308px
+ * content box and share one line at the .link-btn's own --fs-sm. The wrap
+ * stays as the fallback for a locale that spells these longer than English
+ * does — nothing shrinks below min-content, so it is the only thing that can.
+ */
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1);
+  flex-wrap: wrap;
+}
+
+.footer-row .link-btn {
+  padding-inline: var(--s-05);
+}
+
+/* ---- Shortcuts ---- */
+.mode-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.mode-card kbd {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  background: var(--surface-1);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--r-sm) - 3px);
+  padding: 1px 6px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 var(--rule);
+}
+
+.mode-card .kbd-os {
+  background: transparent;
+  /* Transparent background falls through to .mode-card's --surface-2,
+     so this uses --text-2 (≥ 5:1 on both themes) rather than --text-3. */
+  color: var(--text-2);
+}
+
+/* Warning chip: a toggled-on device whose permission is hard-denied. */
+.perm-chip {
+  align-self: flex-start;
+  border: 1px solid color-mix(in srgb, var(--warning) 55%, transparent);
+  border-radius: var(--r-sm);
+  padding: var(--s-05) 10px;
+  background: color-mix(in srgb, var(--warning) 20%, var(--surface-1));
+  color: var(--danger-ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.perm-chip:hover {
+  background: color-mix(in srgb, var(--warning) 32%, var(--surface-1));
+}
+
+.perm-chip:active {
+  transform: scale(0.98);
+}
+
+.link-btn {
+  align-self: center;
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  padding: var(--s-05) var(--s-1);
+  border-radius: calc(var(--r-sm) - 3px);
+  transition:
+    color var(--dur-mid) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+/* The Settings row whose right-hand side is a destination, not an action. */
+.link-btn-accent {
+  color: var(--accent-ink);
+}
+
+.link-btn:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+.link-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.link-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.link-btn:disabled:hover {
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.link-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ---- Pin nudge: Chrome does not pin on install, so say so once ---- */
+.pin-hint {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-05);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  font-size: var(--fs-sm);
+}
+
+.pin-hint strong {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.pin-hint span {
+  color: var(--text-2);
+}
+
+/* ---- Trust line: the assurance that rides with a permission ask ---- */
+.rec-trust {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+.rec-trust svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+
+.rec-trust-hint {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+/* ---- Toasts ---- */
+.toasts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+/* Empty for all but a few seconds of the popup's life, and .app's gap paid
+   for it on every one of them. Safe to drop out of the flow: each toast
+   carries its own role=alert/status, so the announcement does not depend on
+   this container being in the accessibility tree beforehand. */
+.toasts:empty {
+  display: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  border: 1px solid transparent;
+  box-shadow:
+    var(--sh-md),
+    inset 0 1px 0 var(--inner-highlight);
+  animation: oss-toast-in var(--dur-slow) var(--ease-out);
+}
+
+.toast-text {
+  flex: 1 1 auto;
+}
+
+.toast-dismiss {
+  flex: 0 0 auto;
+  padding: 0 var(--s-05);
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: var(--fs-base);
+  line-height: 1.2;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.toast-dismiss:hover {
+  opacity: 1;
+}
+
+.toast-dismiss:active {
+  transform: scale(0.98);
+}
+
+.toast-dismiss:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+
+.toast-success {
+  background: color-mix(in srgb, var(--success) 16%, var(--surface-1));
+  color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 40%, transparent);
+}
+
+.toast-error {
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface-1));
+  color: var(--danger-ink);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+}
+
+.toast-info {
+  background: var(--surface-2);
+  color: var(--text-2);
+  border-color: var(--border);
+}
+
+@keyframes oss-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reset-btn[data-armed='true'] {
+  color: var(--danger-ink);
+  font-weight: 600;
+}
+
+/* ---- Responsive settings page ---- */
+.app-settings {
+  max-height: 600px;
+}
+.app-settings .header {
+  flex: 0 0 auto;
+}
+.settings-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.settings-heading h1 {
+  margin: 0;
+}
+.settings-intro {
+  margin: var(--s-1) 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-base);
+}
+.settings-group {
+  padding: var(--s-3);
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  box-shadow:
+    inset 0 0 0 1px var(--rule),
+    var(--sh-sm);
+}
+.settings-group h2 {
+  margin: 0 0 var(--s-3);
+  color: var(--text-1);
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+.settings-group .settings-row + .settings-row {
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  box-shadow: inset 0 1px 0 var(--rule);
+}
+.settings-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.settings .settings-hint {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.settings .settings-filename + .settings-hint {
+  margin-top: var(--s-2);
+}
+.settings .settings-row-switch {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.settings-row-switch .switch {
+  flex: 0 0 auto;
+  margin-top: var(--s-05);
+}
+.settings .rec-trust {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  white-space: normal;
+}
+.settings .token-row {
+  flex-wrap: wrap;
+}
+.settings .token-chip {
+  background: var(--surface-3);
+}
+.settings .text-input {
+  width: 100%;
+  min-width: 0;
+}
+.settings .filename-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-05);
+  overflow-wrap: anywhere;
+}
+.filename-preview > span:first-child {
+  font-family: var(--font);
+}
+.settings-footer {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0 var(--s-1) var(--s-2);
+}
+
+/* Full-tab settings: a System Settings sidebar of section tabs on the left,
+   the chosen section's grouped cards beside it. Below 768px the rail folds
+   into a wrapping chip row on top. */
+.app-settings-page {
+  width: min(1280px, calc(100% - 48px));
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  padding: 0 0 var(--s-6);
+  gap: var(--s-5);
+  background: var(--surface-2);
+}
+.app-settings-page .header {
+  padding: var(--s-5) var(--s-1);
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  box-shadow: none;
+}
+.app-settings-page .settings-heading {
+  gap: var(--s-4);
+  flex: 1 1 340px;
+}
+.app-settings-page .settings-heading h1 {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.settings-layout {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-6);
+}
+.settings-rail {
+  position: sticky;
+  top: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-1);
+  border-radius: var(--r-md);
+  background: var(--material-sidebar);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .settings-rail {
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
+}
+.rail-link {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 40px;
+  padding: var(--s-2) var(--s-3);
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-1);
+  font: inherit;
+  font-size: var(--fs-base);
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  /* Selection in System Settings switches in one frame: fading the white
+     label over a fading blue fill would put both through a low-contrast
+     midpoint on tab changes. */
+}
+.rail-link:hover {
+  background: var(--hover-overlay);
+}
+.rail-link:active {
+  background: var(--surface-3);
+}
+.rail-link:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+/* System Settings' selected sidebar row: system blue with white/ink label. */
+.rail-link[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.rail-icon {
+  display: inline-flex;
+  color: var(--text-2);
+}
+.rail-link[aria-selected='true'] .rail-icon {
+  color: var(--on-accent);
+}
+.app-settings-page .settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  overflow: visible;
+}
+/* Inactive tab panels: the card classes set display, which beats [hidden]. */
+.app-settings-page .settings > [hidden] {
+  display: none;
+}
+.app-settings-page .settings-group {
+  padding: var(--s-5);
+  background: var(--surface-1);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+.card-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  background: var(--accent-subtle);
+  box-shadow: inset 0 1px 0 var(--inner-highlight);
+  color: var(--accent-ink);
+}
+.app-settings-page .settings-group h2 {
+  margin: 0;
+  min-width: 0;
+  color: var(--text-1);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.app-settings-page .settings-group .settings-row + .settings-row {
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
+}
+.app-settings-page .settings-row-switch {
+  align-items: center;
+}
+.app-settings-page .settings-row-switch .settings-copy {
+  flex: 1 1 auto;
+}
+.app-settings-page .settings-row-switch > .row-icon {
+  align-self: flex-start;
+  margin-top: var(--s-05);
+}
+.app-settings-page .settings .token-chip,
+.app-settings-page .settings .text-input,
+.app-settings-page .choice-tile,
+.app-settings-page .file-pill {
+  background: var(--surface-2);
+}
+.row-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.row-head .settings-label {
+  flex: 1 1 auto;
+}
+.row-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--text-3);
+}
+.row-value {
+  padding: var(--s-05) var(--s-2);
+  border-radius: calc(var(--r-sm) - 3px);
+  background: var(--surface-3);
+  color: var(--text-1);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.range-ticks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+.choice-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+  padding: var(--s-3) var(--s-2);
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  box-shadow:
+    inset 0 0 0 1px var(--rule),
+    var(--sh-sm);
+  color: var(--text-2);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.choice-tile:hover {
+  color: var(--text-1);
+}
+.choice-tile:active {
+  transform: scale(0.98);
+}
+.choice-tile:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+.choice-tile[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--accent-ink);
+  background: var(--accent-subtle);
+  color: var(--text-1);
+}
+.choice-icon {
+  display: inline-flex;
+  color: var(--text-3);
+}
+.choice-tile[aria-pressed='true'] .choice-icon {
+  color: var(--accent-ink);
+}
+.choice-label {
+  max-width: 100%;
+  font-size: var(--fs-base);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+/* Fixed light and dark samples: each preview shows its own theme, whatever
+   theme the page itself is in. Values mirror tokens.css light and dark. */
+.theme-preview {
+  --preview-light: #ffffff;
+  --preview-light-bar: #e8e8ed;
+  --preview-dark: #1c1c1e;
+  --preview-dark-bar: #3a3a3c;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  max-width: 96px;
+  aspect-ratio: 16 / 10;
+  padding: 8px;
+  border-radius: calc(var(--r-sm) - 2px);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.theme-preview > span {
+  height: 6px;
+  border-radius: var(--r-full);
+}
+.theme-preview > span:last-child {
+  width: 60%;
+}
+.theme-preview-light {
+  background: var(--preview-light);
+}
+.theme-preview-light > span {
+  background: var(--preview-light-bar);
+}
+.theme-preview-dark {
+  background: var(--preview-dark);
+}
+.theme-preview-dark > span {
+  background: var(--preview-dark-bar);
+}
+.theme-preview-system {
+  background: linear-gradient(135deg, var(--preview-light) 0 50%, var(--preview-dark) 50% 100%);
+}
+.theme-preview-system > span {
+  background: var(--preview-dark-bar);
+}
+.select {
+  min-width: 160px;
+  height: 38px;
+  padding: 0 var(--s-6) 0 var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 8px center,
+    var(--surface-2);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  color: var(--text-1);
+  font-size: var(--fs-base);
+  appearance: none;
+  cursor: pointer;
+}
+.select:hover {
+  border-color: var(--border-strong);
+}
+.select:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+.row-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  flex: 0 0 auto;
+}
+.file-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  max-width: 100%;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+.file-pill > svg {
+  color: var(--text-3);
+}
+.app-settings-page .settings-footer {
+  padding: 0;
+}
+
+.settings-shortcuts h3 {
+  margin: var(--s-3) 0 var(--s-2);
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+.settings-shortcuts > .settings-hint {
+  margin: var(--s-2) 0;
+}
+.shortcut-bindings {
+  margin: var(--s-3) 0;
+}
+.shortcut-bindings > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: var(--s-2) 0;
+  box-shadow: inset 0 -1px 0 var(--rule);
+}
+.shortcut-bindings dd {
+  margin: 0;
+}
+.shortcut-bindings kbd {
+  padding: var(--s-05) var(--s-2);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--r-sm) - 3px);
+  background: var(--surface-2);
+  box-shadow: 0 1px 0 var(--rule);
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+.settings-shortcuts > button {
+  white-space: normal;
+  height: auto;
+  min-height: 36px;
+}
+.settings-shortcuts .shortcut-manage {
+  align-self: flex-start;
+}
+
+.capture-return {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  box-shadow:
+    inset 0 0 0 1px var(--rule),
+    var(--sh-sm);
+}
+.capture-return-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.capture-return p {
+  width: 100%;
+  margin: 0;
+}
+
+.capture-return-primary {
+  background: var(--accent-ink);
+  color: var(--on-accent);
+  border-color: transparent;
+}
+.capture-return-primary:hover {
+  background: var(--accent-ink-hover);
+}
+
+.app-settings .header {
+  flex-wrap: wrap;
+}
+
+.restricted-page {
+  padding: 20px;
+  gap: var(--s-4);
+}
+.restricted-page .brand-name {
+  font-size: var(--fs-base);
+}
+.restricted-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.restricted-page h1 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+}
+.restricted-page p {
+  margin: 0;
+  color: var(--text-2);
+}
+.restricted-page > .btn-primary {
+  height: auto;
+  min-height: 40px;
+  padding: var(--s-2) var(--s-4);
+  background: var(--accent-ink);
+  color: var(--on-accent);
+  border-color: transparent;
+  white-space: normal;
+}
+.restricted-page > .btn-primary:hover:not(:disabled) {
+  background: var(--accent-ink-hover);
+}
+.restricted-page > .btn-primary:active:not(:disabled) {
+  background: var(--accent-ink-pressed);
+}
+.restricted-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2) var(--s-5);
+}
+
+.capture-error-report {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-3) 16px 0;
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.capture-error-report strong {
+  font-size: var(--fs-sm);
+}
+.capture-error-report p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+}
+.capture-error-report label {
+  display: grid;
+  gap: var(--s-1);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+.capture-error-report .report-page {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.capture-error-include {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+}
+.capture-error-report textarea {
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.capture-error-report-status {
+  margin: var(--s-3) 16px 0;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+
+/* One-click Express is the product's headline behavior, so it leads Settings
+   as its own card instead of sitting among the capture preferences. */
+.express-card {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  box-shadow:
+    inset 0 0 0 1px var(--rule),
+    var(--sh-sm);
+}
+.express-card.is-on {
+  box-shadow:
+    inset 0 0 0 1px var(--accent-ink),
+    var(--sh-sm);
+  background: var(--accent-subtle);
+}
+.express-card .settings-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.express-card-label {
+  display: block;
+  color: var(--text-1);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.express-card-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.express-card.is-on .express-card-icon {
+  background: var(--accent-ink);
+  color: var(--on-accent);
+}
+.express-card .switch {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 768px) {
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+  .settings-rail {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .rail-link {
+    width: auto;
+    min-height: 36px;
+    padding: var(--s-1) var(--s-3);
+    box-shadow: inset 0 0 0 1px var(--border);
+    font-size: var(--fs-sm);
+  }
+  .rail-link[aria-selected='true'] {
+    box-shadow: none;
+  }
+  .app-settings-page {
+    width: calc(100% - 32px);
+    padding-block: 0 var(--s-4);
+  }
+  .app-settings-page .settings-group {
+    padding: var(--s-4);
+  }
+}
+@media (max-width: 480px) {
+  .choice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .choice-tile {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  .theme-preview {
+    max-width: 48px;
+    padding: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-card,
+  .icon-btn,
+  .toast,
+  /* Colour-only hover and toggle fades — none of them convey progress the
+     way .spinner does, so they are suppressed outright rather than slowed. */
+  .mode-icon,
+  .mode-title,
+  .chip-toggle,
+  .seg-btn,
+  .token-chip,
+  .link-btn,
+  .perm-chip,
+  .rail-link,
+  .choice-tile,
+  .toast-dismiss {
+    transition: none;
+  }
+  .spinner {
+    animation-duration: 1.4s;
+  }
+  .rec-dot {
+    animation: none;
+  }
+  .progress-fill {
+    transition: none;
+  }
+  .toast {
+    animation: none;
+  }
+}
+
+/*
+ * Recording-source tag, settings segment and sidebar row carry their selected
+ * state as background/border/text colour only. Forced colors mode maps
+ * arbitrary author colour to a small system palette by element role, so a
+ * selected control can end up sharing its unselected sibling's system colour
+ * unless told otherwise. Highlight/HighlightText is the pair Chromium
+ * reserves for "this one is chosen," guaranteed to differ from the
+ * ButtonFace/ButtonText an unselected sibling renders with.
+ */
+@media (forced-colors: active) {
+  .chip-toggle[aria-pressed='true'],
+  .seg-btn[aria-pressed='true'],
+  .rail-link[aria-selected='true'] {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+  .rail-link[aria-selected='true'] .rail-icon {
+    color: HighlightText;
+  }
+}

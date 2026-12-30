@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "ariaPrimary": "Navegação principal",
+    "skipToContent": "Pular para o conteúdo",
+    "addToChrome": "Adicionar ao Chrome",
+    "docs": "Docs",
+    "support": "Suporte",
+    "roadmap": "Roadmap",
+    "github": "GitHub",
+    "cloud": "Cloud",
+    "installForChrome": "Adicionar ao Chrome",
+    "sendToComputer": "Enviar para o computador",
+    "linkCopied": "Link copiado"
+  },
+  "footer": {
+    "productHead": "Produto",
+    "projectHead": "Projeto",
+    "docs": "Docs",
+    "roadmap": "Roadmap",
+    "supportFaq": "Suporte e FAQ",
+    "github": "GitHub",
+    "cloud": "OpenScreenShot Cloud",
+    "mitLicense": "Licença MIT",
+    "privacy": "Privacidade",
+    "languageLabel": "Idioma",
+    "compare": "Comparação"
+  },
+  "meta": {},
+  "breadcrumbHome": "Início",
+  "permissionTable": {
+    "permission": "Permissão",
+    "why": "Por que é necessária",
+    "when": "Quando é solicitada"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "Privacy Policy — One Frame",
+    "description": "One Frame does not collect data automatically. No analytics, no telemetry, no accounts. Captures stay in your browser unless you send an optional error report."
+  },
+  "label": "No automatic collection",
+  "heading": "Privacy Policy",
+  "lead": "One Frame does not collect data automatically. The extension has no accounts and no analytics. Captures stay on your device.",
+  "updated": "Last updated: December 2026",
+  "callout": "<strong>No automatic data collection.</strong> One Frame does not collect, store, transmit, or share personal or usage data automatically. The exceptions are an error report you choose to send after a failed capture, and feedback you choose to send from the uninstall page — described below.",
+  "howItWorks": {
+    "heading": "How it works",
+    "body": "Page capture, image compositing, annotation editing, screen recording, and export run in your browser. Screenshots and recordings stay on your device. The extension makes no network request of its own except an error report you choose to send after a failed capture, described below. It declares no standing host permissions, so it has no background access to any website you visit. Recent captures can be kept on the device, with the page address and title, so you can reopen them. Private windows are not saved. Settings let you turn that history off and clear it, including editor drafts."
+  },
+  "permissions": {
+    "heading": "Permissions",
+    "body": "Each permission the extension requests has one narrow purpose."
+  },
+  "recording": {
+    "heading": "Screen recording",
+    "body": "Recordings, cursor logs, and microphone or webcam streams are handled the same way as screenshots: entirely on your device. Video chunks, the cursor log, and any audio are written to IndexedDB as you record and stay there until you delete the session; nothing is ever uploaded. Recording uses two further permissions, both optional and requested only when you use the recorder.",
+    "streams": "The microphone and camera, when you enable them, are opened directly by your browser’s own permission prompt. The extension never sees a stream until you grant it, and the stream never leaves your device."
+  },
+  "thirdParty": {
+    "heading": "Third-party services",
+    "body": "One Frame uses no third-party analytics, advertising, or data-processing services. PDF export is handled by a small writer built into the extension, so exporting a PDF makes no network request either."
+  },
+  "uninstall": {
+    "heading": "Install and uninstall",
+    "body": "One Frame does not open any welcome or uninstall page, and it never auto-starts an install or exit survey. If a capture fails, the popup offers an optional error report: nothing is sent until you press Send. The form shows the page address and title. They are omitted unless you check Include page address and title, and the query string and fragment are removed before sending. The report also contains the error text, any detail you type, the extension version, and your interface language. Screenshots, cookies, IP addresses, and browser identifiers are never stored."
+  },
+  "changes": {
+    "heading": "Changes to this policy",
+    "body": "If this policy changes, the updated version is published on this page with a new <em>Last updated</em> date."
+  },
+  "contact": {
+    "heading": "Contact",
+    "body": "For questions about this policy, open an issue on the <a href=\"https://github.com/sqhome-jin/one-frame/issues\" target=\"_blank\" rel=\"noopener\">GitHub repository</a>."
+  }
+}

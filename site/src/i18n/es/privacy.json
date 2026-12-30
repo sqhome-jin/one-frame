@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "title": "Política de privacidad — One Frame",
+    "description": "One Frame no recoge datos automáticamente. La extensión no tiene cuentas ni analítica. Las capturas se quedan en tu dispositivo."
+  },
+  "label": "Cero recopilación de datos",
+  "heading": "Política de privacidad",
+  "lead": "One Frame no recoge datos automáticamente. La extensión no tiene cuentas ni analítica. Las capturas se quedan en tu dispositivo.",
+  "updated": "Última actualización: diciembre de 2026",
+  "callout": "<strong>Sin recogida automática.</strong> One Frame no recoge, guarda, transmite ni comparte datos personales o de uso de forma automática. Las excepciones son un informe de error que tú envías tras un fallo de captura y los comentarios que escribes en la página de desinstalación, descritos abajo.",
+  "howItWorks": {
+    "heading": "Cómo funciona",
+    "body": "La captura, la composición, las anotaciones, la grabación y la exportación ocurren en tu navegador. Las capturas y las grabaciones se quedan en tu dispositivo. La extensión no hace ninguna petición de red propia, salvo el informe de error que tú eliges enviar. No declara permisos de host permanentes, así que no tiene acceso en segundo plano a los sitios que visitas. Las capturas recientes pueden guardarse en el dispositivo, con la dirección y el título de la página. Las ventanas privadas no se guardan. En los ajustes puedes desactivar y borrar ese historial."
+  },
+  "permissions": {
+    "heading": "Permisos",
+    "body": "Cada permiso que la extensión solicita tiene un único propósito concreto."
+  },
+  "recording": {
+    "heading": "Grabación de pantalla",
+    "body": "Las grabaciones, los registros del cursor y los flujos del micrófono o la webcam se tratan igual que las capturas: por completo en tu dispositivo. Los fragmentos de vídeo, el registro del cursor y cualquier audio se escriben en IndexedDB mientras grabas y ahí se quedan hasta que eliminas la sesión; nunca se sube nada. La grabación usa dos permisos más, ambos opcionales y solicitados solo cuando usas la grabadora.",
+    "streams": "El micrófono y la cámara, cuando los activas, se abren directamente con el propio aviso de permiso de tu navegador. La extensión no ve ningún flujo hasta que lo concedes, y el flujo nunca sale de tu dispositivo."
+  },
+  "thirdParty": {
+    "heading": "Servicios de terceros",
+    "body": "One Frame no usa servicios de terceros de analítica, publicidad ni tratamiento de datos. La exportación a PDF la hace un pequeño generador integrado en la extensión, así que exportar un PDF tampoco hace ninguna petición de red."
+  },
+  "uninstall": {
+    "heading": "Instalación y desinstalación"
+  },
+  "changes": {
+    "heading": "Cambios en esta política",
+    "body": "Si esta política cambia, la versión actualizada se publica en esta página con una nueva fecha de <em>Última actualización</em>."
+  },
+  "contact": {
+    "heading": "Contacto",
+    "body": "Para preguntas sobre esta política, abre una incidencia en el <a href=\"https://github.com/sqhome-jin/one-frame/issues\" target=\"_blank\" rel=\"noopener\">repositorio de GitHub</a>."
+  }
+}

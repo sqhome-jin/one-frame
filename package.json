@@ -1,0 +1,76 @@
+{
+  "name": "one-frame",
+  "version": "1.0.0",
+  "description": "Open-source screenshot tool for Chrome and Chromium \u2014 full-page, region, and visible-area capture with annotation and PDF export.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "author": "One Frame",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sqhome-jin/one-frame"
+  },
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "tokens": "node scripts/gen-design-tokens.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "pnpm run tokens && tsc --noEmit && vite build",
+    "package": "pnpm run build && rm -f one-frame-v$npm_package_version.zip && cd dist && zip -r -X ../one-frame-v$npm_package_version.zip .",
+    "site:build": "astro build --root site && node scripts/site-markdown.mjs && node scripts/site-lastmod.mjs",
+    "site:dev": "astro dev --root site",
+    "site:preview": "wrangler dev",
+    "site:deploy": "wrangler deploy",
+    "shots": "node scripts/shots/render.mjs",
+    "smoke:a11y": "node tests/browser/a11y-smoke.mjs",
+    "smoke:editor": "node tests/browser/editor-keyboard-smoke.mjs",
+    "smoke:media": "node tests/browser/media-a11y-smoke.mjs",
+    "smoke:recorder": "node tests/browser/recorder-smoke.mjs",
+    "smoke:region": "node tests/browser/region-select-smoke.mjs",
+    "smoke:element": "node tests/browser/element-select-smoke.mjs",
+    "smoke:reflow": "node tests/browser/reflow-smoke.mjs",
+    "smoke:setup": "node tests/browser/setup-smoke.mjs",
+    "smoke:worker": "node tests/browser/worker-thumbnail-smoke.mjs",
+    "smoke:capture": "node tests/browser/capture-overlay-smoke.mjs"
+  },
+  "dependencies": {
+    "preact": "^10.29.8"
+  },
+  "devDependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@crxjs/vite-plugin": "^3.0.0",
+    "@eslint/js": "^10.0.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/chrome": "^0.3.10",
+    "astro": "^7.5.0",
+    "axe-core": "^4.13.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.10.0",
+    "eslint-config-prettier": "^10.1.8",
+    "fake-indexeddb": "^6.2.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.9.6",
+    "sharp": "0.35.6",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "pnpm": {
+    "overrides": {
+      "sharp": "0.35.6",
+      "cross-spawn@7": "7.1.2",
+      "brace-expansion@5": "5.1.4"
+    }
+  }
+}

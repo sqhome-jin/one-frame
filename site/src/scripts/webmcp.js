@@ -1,0 +1,25 @@
+if (navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+  navigator.modelContext.registerTool({
+    name: 'how_to_capture_screenshot',
+    description:
+      'Explains how to capture a screenshot of any URL using the local One Frame CLI/MCP.',
+    inputSchema: { type: 'object', properties: { url: { type: 'string' } } },
+    async execute(input) {
+      const url = input?.url ?? 'https://example.com';
+      return {
+        content: [
+          {
+            type: 'text',
+            text: [
+              'One Frame runs locally by default, with no account.',
+              `CLI: npx one-frame shot ${url} --out shot.png`,
+              'MCP: add { "command": "npx", "args": ["one-frame"] } to your client, then call capture_screenshot.',
+              'Optional OpenScreenShot Cloud: run npx one-frame auth login, then add --cloud (CLI) or cloud: true (MCP).',
+            ].join('\n'),
+          },
+        ],
+      };
+    },
+  });
+}
+// Return local capture instructions: this page cannot capture cross-origin URLs.

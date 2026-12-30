@@ -1,0 +1,5 @@
+{
+  "serverInfo": { "name": "one-frame", "version": "1.0.0" },
+  "transport": { "type": "stdio", "endpoint": "npx one-frame serve" },
+  "capabilities": ["tools"]
+}
