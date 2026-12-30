@@ -8,7 +8,7 @@
 - **品牌名**：`One Frame`（专名，各语言不翻译，见 `site/src/i18n/index.ts` 的 "Never translated" 规则）。
 - **语气**：冷静、直白、隐私优先；不使用感叹式营销文案、不出现评分/赞助/作者个人推广。
 - **固定写法**：`One Frame`、`Chrome`、`Chromium`、`MCP`、`Cloud`（独立专有托管服务）、`PNG`/`JPEG`/`PDF`。
-- **Logo**：`media/brand-mark.svg` 是唯一源，`scripts/generate-icons.mjs` 内嵌同款 SVG 生成 16/48/128 与站点图标，`src/shared/BrandMark.tsx` 为内联组件。取景括号 + 朱红快门点 + 连续曲率 squircle 纸白底，亮/暗主题均用同一纸白底。
+- **Logo**：`media/brand-mark.svg` 是唯一源，`scripts/generate-icons.mjs` 直接读取它生成 16/48/128 与站点图标，`src/shared/BrandMark.tsx` 与 `site/src/components/BrandMark.astro` 为内联组件。叠层画框（两层错位白色圆角框）+ Apple 系统蓝渐变（`#0A84FF → #0066CC`）连续曲率 squircle 底，亮/暗主题一致；不再使用取景括号与朱红快门点。
 
 ## 2. 色彩（macOS Sonoma/Sequoia 语义色，4.5:1 实测）
 
@@ -40,8 +40,8 @@
 ## 3. 字体、图标、圆角、材质、动效
 
 - **字体**：`--font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif`；`--font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace`。字号阶梯沿用 `--fs-xs..--fs-3xl`，CSS 禁止字面 `font-size`。
-- **图标**：24×24 网格，1.8px 描边，`fill="none" stroke="currentColor"`，`stroke-linecap/linejoin="round"`；视觉规范参考 `site/src/lib/icons.ts` 的 `ICON_PATHS`。`src/shared/icons.tsx` 保留全部语义导出名与 `IconProps` 以零改动调用方；Coffee/Gift/Star 在 Phase 5 清理推广时移除。
-- **圆角**：控件 `--r-sm: 10px`，分组卡片 `--r-md: 12px`，面板/sheet `--r-lg: 20px`，弹层外框 `--r-xl: 22px`，`--r-full: 9999px` 仅用于状态胶囊与快门点。连续曲率观感通过相邻元素半径差 ≥4px 实现（如外 20 / 内 12）。
+- **图标**：24×24 网格，1.75px 描边，`fill="none" stroke="currentColor"`，`stroke-linecap/linejoin="round"`；视觉规范参考 `site/src/lib/icons.ts` 的 `ICON_PATHS`（叠层画框语义，不再使用取景括号）。`src/shared/icons.tsx` 保留全部语义导出名与 `IconProps` 以零改动调用方，并新增 `IconDay`/`IconDark`/`IconAuto` 供浏览器边框模式切换。
+- **圆角**：控件 `--r-sm: 10px`，分组卡片 `--r-md: 12px`，面板/sheet `--r-lg: 20px`，弹层外框 `--r-xl: 22px`，`--r-full: 9999px` 仅用于状态胶囊。连续曲率观感通过相邻元素半径差 ≥4px 实现（如外 20 / 内 12）。
 - **材质与阴影**：`--material-popover` / `--material-sidebar` 为半透明系统底 + 轻量 `backdrop-filter: blur(20px) saturate(180%)`，必须提供实色回退 (`--surface-1`)；`--hairline: 0.5px solid var(--rule)` 配合 1px 内高光。阴影改为双层柔和：近层 `0 1px 3px rgba(0,0,0,.08)`、远层 `0 8px 24px rgba(0,0,0,.10)`（暗色加深不透明度）。**页内注入的覆盖层禁用 `backdrop-filter` 与外部 CSS**，只使用静态色值。
 - **间距与动效**：沿用 `--s-05..--s-6` 与 `--dur-fast/mid/slow`、`--ease-out: cubic-bezier(0.2, 0, 0, 1)`；动效保持 ≤250ms，尊重 `prefers-reduced-motion`。
 

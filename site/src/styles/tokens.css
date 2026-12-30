@@ -12,14 +12,12 @@
  * names stay so page-level styles did not have to move: --paper is now plain
  * white, --paper-dim the alternate section slab.
  *
- * 2026-08-31: the site accent moved from the extension's coral to the Chrome
- * brand palette. Blue is the working accent (--accent/--accent-ink/--focus);
- * red, yellow and green carry decorative marks only, through the --chrome-*
- * tokens. The extension keeps its coral --accent; the shared-name contract
- * with src/shared/tokens.css now covers names, not values.
+ * The site shares Apple's system-blue accent with the extension's new
+ * "stacked frames" brand mark (--accent/--accent-ink/--focus). Red, yellow and
+ * green carry browser-chrome traffic lights only, through --chrome-* tokens.
  *
  * Colour contract. --accent carries non-text marks and large display type only.
- * --accent-ink is the darkened coral for links, button labels and body-size
+ * --accent-ink is the accessible blue for links, button labels and body-size
  * accent text; it clears 4.5:1 on every ground it may sit on. --border carries
  * UI boundaries and clears 3:1 on every adjacent surface. --rule is a decorative
  * hairline: never the only signal for a boundary, never a control's edge.
@@ -36,25 +34,27 @@
   --s-7: 48px;
   --s-8: 80px;
 
-  /* radius */
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 16px;
+  /* radius — Apple continuous-curvature ladder (8pt spacing rhythm) */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
   --r-xl: 24px;
   --r-full: 9999px;
 
-  /* shadows */
+  /* shadows — macOS two-layer soft elevation */
   --sh-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-  --sh-md: 0 4px 12px rgba(0, 0, 0, 0.12);
-  --sh-lg: 0 8px 30px rgba(0, 0, 0, 0.16);
+  --sh-md: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.1);
+  --sh-lg: 0 2px 8px rgba(0, 0, 0, 0.1), 0 16px 40px rgba(0, 0, 0, 0.16);
 
   /* families */
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Arial, sans-serif;
+  --font:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, Arial,
+    sans-serif;
   --font-display: var(--font);
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* display type: one voice for every heading */
-  --fw-display: 800;
+  --fw-display: 700;
 
   /* type scale */
   --fs-xs: 0.6875rem;
@@ -100,19 +100,18 @@
   --ink-2: #55555c;
   --ink-3: #6e6e76;
 
-  /* the Chrome brand palette; yellow is the darker amber so marks stay
-   * visible on white, the logo yellow lives only in the hero wallpaper */
-  --chrome-blue: #4285f4;
-  --chrome-red: #ea4335;
-  --chrome-yellow: #f9ab00;
-  --chrome-green: #34a853;
+  /* Apple system palette; traffic-light dots are decorative marks only */
+  --chrome-blue: #0a84ff;
+  --chrome-red: #ff5f57;
+  --chrome-yellow: #febc2e;
+  --chrome-green: #28c840;
 
-  --accent: var(--chrome-blue);
-  --accent-ink: #1967d2;
+  --accent: #0071e3;
+  --accent-ink: #0066cc;
 
   --border: #898992;
   --rule: #e9e9ec;
-  --focus: #1967d2;
+  --focus: #0071e3;
 
   /* the raised-card edge and shadow every tile shares */
   --sh-card: 0 1px 2px rgba(23, 23, 26, 0.04), 0 16px 40px -24px rgba(23, 23, 26, 0.22);

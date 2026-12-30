@@ -20,7 +20,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { assertDistFresh, loadPuppeteer, serveDist } from './dist-server.mjs';
+import { assertDistFresh, chromeExtraArgs, loadPuppeteer, serveDist } from './dist-server.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const DIST = join(ROOT, 'dist');
@@ -712,7 +712,13 @@ async function main() {
       executablePath: CHROME,
       headless: true,
       userDataDir: join(work, 'profile'),
-      args: ['--no-first-run', '--no-default-browser-check', '--disable-gpu', '--hide-scrollbars'],
+      args: [
+        '--no-first-run',
+        '--no-default-browser-check',
+        '--disable-gpu',
+        '--hide-scrollbars',
+        ...chromeExtraArgs(),
+      ],
     });
 
     await testEditor(browser, base, messages);

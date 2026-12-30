@@ -6,6 +6,7 @@ import {
   FRAME_WIDTHS,
   frameMetrics,
   lookIsModified,
+  type ChromeMode,
   type FrameBackground,
   type FrameOptions,
   type FrameStyle,
@@ -135,6 +136,10 @@ export function BeautifyMenu(props: BeautifyMenuProps) {
     props.onChange({ style, enabled: true });
   }
 
+  function pickChromeMode(chromeMode: ChromeMode) {
+    props.onChange({ chromeMode, enabled: true });
+  }
+
   return (
     <div class="beautify-menu" ref={wrapRef}>
       <button
@@ -196,10 +201,33 @@ export function BeautifyMenu(props: BeautifyMenuProps) {
             </div>
           </div>
 
+          {f.style === 'browser' ? (
+            <div class="beautify-group">
+              <span class="stylebar-label">{t('editorFrameChromeMode')}</span>
+              <div class="frame-chrome-modes looks">
+                {(['auto', 'day', 'dark'] as ChromeMode[]).map((mode) => (
+                  <button
+                    key={mode}
+                    class="choice-btn"
+                    aria-pressed={f.chromeMode === mode}
+                    onClick={() => pickChromeMode(mode)}
+                  >
+                    {mode === 'auto'
+                      ? t('editorChromeAuto')
+                      : mode === 'day'
+                        ? t('editorChromeDay')
+                        : t('editorChromeDark')}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
           <div class="beautify-group">
             <span class="stylebar-label">
               {t('editorFrameWidth')}
               {px(m?.pad)}
+              {m && f.enabled ? ` · ${Math.round(m.contentScale * 100)}%` : ''}
             </span>
             <div class="frame-widths looks">
               {FRAME_WIDTHS.map((w) => (

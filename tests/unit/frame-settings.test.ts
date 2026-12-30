@@ -46,6 +46,7 @@ describe('frame settings round-trip', () => {
     const frame = {
       enabled: true,
       style: 'browser' as const,
+      chromeMode: 'dark' as const,
       padding: 55,
       radius: 10,
       shadow: 0,
@@ -82,6 +83,7 @@ describe('looks through settings', () => {
     const stored = frameToSettings({ ...DEFAULT_FRAME, ...applyLook('poster') });
     expect(Object.keys(stored).sort()).toEqual([
       'beautifyBackground',
+      'beautifyChromeMode',
       'beautifyEnabled',
       'beautifyLook',
       'beautifyPadding',
@@ -112,7 +114,7 @@ describe('looks through settings', () => {
     // read off the values instead.
     const stored = {
       beautifyEnabled: true,
-      beautifyPadding: 40,
+      beautifyPadding: 48,
       beautifyRadius: 30,
       beautifyShadow: 45,
       beautifyBackground: { kind: 'preset', id: 'ink' } as const,
@@ -126,7 +128,7 @@ describe('looks through settings', () => {
   it('leaves an upgrading install that had adjusted its frame on no look', () => {
     // The other half of the upgrade: values nobody's look sets stay honest
     // rather than being claimed by the default.
-    const merged = { ...DEFAULT_SETTINGS, beautifyPadding: 41 };
+    const merged = { ...DEFAULT_SETTINGS, beautifyPadding: 49 };
     expect(frameFromSettings(merged).look).toBeNull();
   });
 });

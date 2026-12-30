@@ -223,10 +223,10 @@ describe('looks through the draft', () => {
       bands: [],
       frame: {
         beautifyEnabled: true,
-        beautifyPadding: 70,
+        beautifyPadding: 80,
         beautifyRadius: 55,
         beautifyShadow: 80,
-        beautifyBackground: { kind: 'preset', id: 'coral' },
+        beautifyBackground: { kind: 'preset', id: 'sky' },
       },
       savedAt: 1800,
     };

@@ -138,6 +138,17 @@
   --frame-tone-slate: #29323c;
   --frame-tone-espresso: #2c2724;
   --frame-tone-midnight: #1b1d22;
+
+  /* Browser-chrome toolbar palettes, day and dark, for the beautify shell. */
+  --chrome-day-bar: #eceef1;
+  --chrome-day-divider: #d1d5db;
+  --chrome-day-pill: #ffffff;
+  --chrome-day-pill-border: #d5d9df;
+  --chrome-day-icon: #7c828d;
+  --chrome-dark-bar: #2c3644;
+  --chrome-dark-divider: #1d2530;
+  --chrome-dark-pill: #222b37;
+  --chrome-dark-icon: #d6dce6;
 }
 
 /* @tokens light */

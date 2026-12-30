@@ -10,7 +10,7 @@ Open-source full-page screenshot and tab recording extension for Chrome and Chro
 Capture, annotate, blur, and export as PNG, JPEG, WebP, or PDF. Everything runs on your
 device — no account, no uploads, no telemetry.
 
-[![CI](https://github.com/sqhome-jin/one-frame/actions/workflows/ci.yml/badge.svg)](https://github.com/sqhome-jin/one-frame/actions/workflows/ci.yml) [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/jdobfadlejgpnkmmfhldkkkdmmnakaic?label=Chrome&color=4285F4)](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) [![License](https://img.shields.io/badge/license-MIT-1B1A17)](./LICENSE)
+[![CI](https://github.com/sqhome-jin/one-frame/actions/workflows/ci.yml/badge.svg)](https://github.com/sqhome-jin/one-frame/actions/workflows/ci.yml) [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/jdobfadlejgpnkmmfhldkkkdmmnakaic?label=Chrome&color=0071E3)](https://chromewebstore.google.com/detail/jdobfadlejgpnkmmfhldkkkdmmnakaic) [![License](https://img.shields.io/badge/license-MIT-1D1D1F)](./LICENSE)
 
 <br />
 
@@ -192,17 +192,21 @@ one-frame/
 │   ├── setup/               # first-run setup page
 │   └── shared/              # design tokens, messaging, storage, types, utils
 ├── mcp/                     # optional local CLI + MCP server
+├── media/                   # brand mark, hero, and Chrome Web Store images
 ├── site/                    # Astro website + localized content
 ├── site-dist/               # generated site build, served by site-worker.js
+├── store/                   # Chrome Web Store listing copy and screenshots
 ├── tests/unit/              # unit tests (Vitest)
-└── scripts/                 # icon + screenshot pipelines
+├── tests/browser/           # headless Chrome smoke tests
+└── scripts/                 # icon, token, lastmod, and screenshot pipelines
+    └── shots/               # showcase image templates and renderer
 ```
 
 </details>
 
 ## CLI & MCP
 
-[![npm](https://img.shields.io/npm/v/one-frame?label=one-frame&color=E8503A)](https://www.npmjs.com/package/one-frame) [![npm downloads](https://img.shields.io/npm/dt/one-frame?label=downloads&color=1B1A17)](https://www.npmjs.com/package/one-frame)
+[![npm](https://img.shields.io/npm/v/one-frame?label=one-frame&color=0071E3)](https://www.npmjs.com/package/one-frame) [![npm downloads](https://img.shields.io/npm/dt/one-frame?label=downloads&color=1D1D1F)](https://www.npmjs.com/package/one-frame)
 
 `one-frame` (npm) is a separate, optional package that drives the Chrome already on
 your machine. It is local by default and needs no account. Requires Node.js 22.12+ and

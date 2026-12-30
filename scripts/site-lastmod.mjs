@@ -10,6 +10,7 @@
 // keeps its date, a new or changed page gets this build's time. The same
 // file lists the changed and removed URLs for the IndexNow workflow.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
@@ -29,7 +30,29 @@ function fingerprint(html) {
   // Astro derives scope ids from component source, so a style-only edit
   // renames them on every page that uses the component.
   const text = parts.join('\n').replace(/\s?data-astro-cid-[a-z0-9]+(?:="[^"]*")?/g, '');
-  return createHash('sha256').update(text).digest('hex');
+  const hash = createHash('sha256').update(text);
+  // Replacing a hero or gallery image changes significant page content even
+  // when the markup is identical, so fold in the bytes of local page images.
+  const localImages = new Set();
+  for (const m of html.matchAll(/\bsrc="(\/[^"]+\.(?:webp|png|jpe?g|svg|avif))"/gi)) {
+    localImages.add(m[1]);
+  }
+  for (const m of html.matchAll(/property="og:image"\s+content="(\/[^"]+)"/gi)) {
+    localImages.add(m[1]);
+  }
+  for (const url of [...localImages].sort()) {
+    try {
+      hash.update(
+        createHash('sha256')
+          .update(readFileSync(OUT + url.slice(1)))
+          .digest(),
+      );
+    } catch {
+      // A missing referenced asset is a broken page; the HTML hash still
+      // records the reference itself.
+    }
+  }
+  return hash.digest('hex');
 }
 
 // A failed fetch leaves every date empty until each page next changes, so

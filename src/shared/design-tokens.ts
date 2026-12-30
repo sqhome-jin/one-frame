@@ -75,6 +75,15 @@ export const tokens = {
   frameToneSlate: '#29323c',
   frameToneEspresso: '#2c2724',
   frameToneMidnight: '#1b1d22',
+  chromeDayBar: '#eceef1',
+  chromeDayDivider: '#d1d5db',
+  chromeDayPill: '#ffffff',
+  chromeDayPillBorder: '#d5d9df',
+  chromeDayIcon: '#7c828d',
+  chromeDarkBar: '#2c3644',
+  chromeDarkDivider: '#1d2530',
+  chromeDarkPill: '#222b37',
+  chromeDarkIcon: '#d6dce6',
 } as const;
 
 /** Tokens that change with the theme (the `@tokens light`/`dark` blocks). */

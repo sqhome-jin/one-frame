@@ -18,19 +18,35 @@ interface FillRectCall {
 /** The slice of CanvasRenderingContext2D that paintFrame touches. */
 class FakeCtx {
   fillStyle: unknown = '';
+  strokeStyle: unknown = '';
+  lineWidth = 1;
+  lineCap = 'butt';
+  lineJoin = 'miter';
   shadowColor = '';
   shadowBlur = 0;
   shadowOffsetY = 0;
   fillRects: FillRectCall[] = [];
   roundRects: { x: number; y: number; w: number; h: number; r: number | number[] }[] = [];
   arcs: { x: number; y: number; r: number }[] = [];
+  strokes = 0;
+  clips = 0;
   shadowBlurAtFill: number[] = [];
+  fillStyles: unknown[] = [];
   gradients: { coords: number[]; stops: string[] }[] = [];
   fills = 0;
 
   save(): void {}
   restore(): void {}
   beginPath(): void {}
+  clip(): void {
+    this.clips += 1;
+  }
+  moveTo(): void {}
+  lineTo(): void {}
+  closePath(): void {}
+  stroke(): void {
+    this.strokes += 1;
+  }
   arc(x: number, y: number, r: number): void {
     this.arcs.push({ x, y, r });
   }
@@ -42,6 +58,7 @@ class FakeCtx {
   }
   fill(): void {
     this.fills += 1;
+    this.fillStyles.push(this.fillStyle);
     this.shadowBlurAtFill.push(this.shadowBlur);
   }
   createLinearGradient(x0: number, y0: number, x1: number, y1: number) {
@@ -55,7 +72,14 @@ const paint = (opts: Partial<FrameOptions>, scale = 1, w = 1000, h = 800) => {
   const frame: FrameOptions = { ...DEFAULT_FRAME, enabled: true, ...opts };
   const ctx = new FakeCtx();
   const m = frameMetrics(frame, w, h);
-  paintFrame(ctx as unknown as CanvasRenderingContext2D, m, frame.background, scale, frame.style);
+  paintFrame(
+    ctx as unknown as CanvasRenderingContext2D,
+    m,
+    frame.background,
+    scale,
+    frame.style,
+    frame.chromeMode,
+  );
   return { ctx, m };
 };
 
@@ -68,13 +92,13 @@ describe('paintFrame', () => {
     expect(ctx.fills).toBe(0);
   });
 
-  it('covers the whole outer box, starting at the negative padding', () => {
+  it('covers the whole ground, starting at the negative top padding', () => {
     const { ctx, m } = paint({ padding: 40 });
     const bg = ctx.fillRects[0];
     expect(bg.x).toBe(-m.pad);
     expect(bg.y).toBe(-m.pad);
-    expect(bg.w).toBe(m.outerW);
-    expect(bg.h).toBe(m.outerH);
+    expect(bg.w).toBe(m.imgW + m.pad * 2);
+    expect(bg.h).toBe(m.imgH + m.pad * 2);
   });
 
   it('paints a preset as a two-stop gradient', () => {
@@ -89,7 +113,7 @@ describe('paintFrame', () => {
     expect(ctx.fillRects[0].style).toBe('#123456');
   });
 
-  it('fills no background when the background is transparent', () => {
+  it('fills no ground when the background is transparent', () => {
     const { ctx } = paint({ background: { kind: 'transparent' } });
     expect(ctx.fillRects).toHaveLength(0);
     expect(ctx.fills).toBe(1); // the shadow plate still draws
@@ -114,20 +138,49 @@ describe('paintFrame', () => {
 });
 
 describe('paintFrame browser shell', () => {
-  it('draws a rounded outer window, traffic lights and an address pill inside the top padding', () => {
+  it('draws a floating window with a shadow plate, traffic lights and an address pill', () => {
     const { ctx, m } = paint({ style: 'browser', padding: 40, radius: 30 });
-    expect(m.chromeH).toBe(m.pad);
-    expect(ctx.roundRects[0]).toEqual({
-      x: -m.pad,
-      y: -m.pad,
-      w: m.outerW,
-      h: m.outerH,
-      r: [expect.any(Number), expect.any(Number), 0, 0],
+    expect(m.chromeH).toBeGreaterThanOrEqual(22);
+    expect(m.offsetY).toBe(Math.round((m.pad + m.chromeH) * m.contentScale));
+    const plate = ctx.roundRects[0];
+    expect(plate.x).toBe(1);
+    expect(plate.y).toBe(1 - m.chromeH);
+    expect(plate.r).toEqual([expect.any(Number), expect.any(Number), m.radius, m.radius]);
+    expect(ctx.clips).toBe(1);
+    expect(ctx.arcs.length).toBeGreaterThanOrEqual(3);
+    expect(ctx.strokes).toBeGreaterThan(0);
+  });
+
+  it('draws the light toolbar in day mode and the deep blue-gray toolbar in dark mode', () => {
+    const day = paint({
+      style: 'browser',
+      chromeMode: 'day',
+      background: { kind: 'preset', id: 'ink' },
     });
-    expect(ctx.arcs).toHaveLength(3);
-    // Outer window + traffic lights (3) + address pill = 5 fills, plus the shadow plate.
-    expect(ctx.fills).toBe(6);
-    expect(ctx.roundRects.at(-1)?.r).toEqual([0, 0, m.radius, m.radius]);
+    const dark = paint({
+      style: 'browser',
+      chromeMode: 'dark',
+      background: { kind: 'preset', id: 'sand' },
+    });
+    expect(day.ctx.fillRects.some((r) => r.style === '#eceef1')).toBe(true);
+    expect(dark.ctx.fillRects.some((r) => r.style === '#2c3644')).toBe(true);
+    expect(day.ctx.fillStyles).toContain('#ffffff');
+    expect(dark.ctx.fillStyles).toContain('#222b37');
+  });
+
+  it('resolves auto mode from the ground brightness', () => {
+    const onDarkGround = paint({
+      style: 'browser',
+      chromeMode: 'auto',
+      background: { kind: 'preset', id: 'ink' },
+    });
+    const onLightGround = paint({
+      style: 'browser',
+      chromeMode: 'auto',
+      background: { kind: 'preset', id: 'sand' },
+    });
+    expect(onDarkGround.ctx.fillRects.some((r) => r.style === '#2c3644')).toBe(true);
+    expect(onLightGround.ctx.fillRects.some((r) => r.style === '#eceef1')).toBe(true);
   });
 
   it('keeps chrome height zero for the plain border style', () => {

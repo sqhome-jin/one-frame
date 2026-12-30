@@ -13,6 +13,15 @@ import { createRequire } from 'node:module';
 import { dirname, extname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+/**
+ * Extra Chrome flags from `CHROME_EXTRA_ARGS`, for hosts where Chrome's own
+ * sandbox cannot start (CI containers, restricted desktop sandboxes). Empty by
+ * default and never adds `--no-sandbox` unless the caller asks for it.
+ */
+export function chromeExtraArgs() {
+  return process.env.CHROME_EXTRA_ARGS?.split(/\s+/).filter(Boolean) ?? [];
+}
+
 export const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

@@ -2233,6 +2233,22 @@
     "message": "浏览器窗口",
     "description": "Editor beautify menu: macOS-style browser window shell style."
   },
+  "editorFrameChromeMode": {
+    "message": "窗口外观",
+    "description": "Editor beautify menu: browser toolbar theme."
+  },
+  "editorChromeAuto": {
+    "message": "自动",
+    "description": "Browser toolbar follows the background brightness."
+  },
+  "editorChromeDay": {
+    "message": "浅色",
+    "description": "Light browser toolbar."
+  },
+  "editorChromeDark": {
+    "message": "深色",
+    "description": "Dark browser toolbar."
+  },
   "editorFrameWidth": {
     "message": "宽度",
     "description": "Editor beautify menu: frame width field group label (with resolved pixel value)."

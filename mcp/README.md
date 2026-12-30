@@ -9,26 +9,13 @@
 A local CLI and MCP server. It drives the Chrome already on your machine.<br />
 Local by default, with no account and no API key. [OpenScreenShot Cloud](#openscreenshot-cloud-optional) is optional.
 
-[![npm](https://img.shields.io/npm/v/one-frame?color=E8503A)](https://www.npmjs.com/package/one-frame) [![npm downloads](https://img.shields.io/npm/dt/one-frame?label=downloads&color=1B1A17)](https://www.npmjs.com/package/one-frame) [![License](https://img.shields.io/badge/license-MIT-1B1A17)](https://github.com/sqhome-jin/one-frame/blob/main/LICENSE) [![Node](https://img.shields.io/node/v/one-frame?color=1B1A17)](https://nodejs.org)
+[![npm](https://img.shields.io/npm/v/one-frame?color=0071E3)](https://www.npmjs.com/package/one-frame) [![npm downloads](https://img.shields.io/npm/dt/one-frame?label=downloads&color=1D1D1F)](https://www.npmjs.com/package/one-frame) [![License](https://img.shields.io/badge/license-MIT-1D1D1F)](https://github.com/sqhome-jin/one-frame/blob/main/LICENSE) [![Node](https://img.shields.io/node/v/one-frame?color=1D1D1F)](https://nodejs.org)
 
 [Website](https://openscreenshot.app) · [CLI guide](https://openscreenshot.app/blog/screenshot-cli/) · [MCP guide](https://openscreenshot.app/blog/screenshot-mcp-server/) · [Report a bug](https://github.com/sqhome-jin/one-frame/issues)
 
 </div>
 
 ---
-
-## Breaking changes in 3.0.0
-
-- MCP captures refuse private, loopback, and link-local addresses, including a public name that resolves to one, unless `ONE_FRAME_ALLOW_PRIVATE=1`. The CLI still captures those dev servers. Both modes refuse `file:` and `data:` URLs, and cloud metadata addresses (`169.254.0.0/16` and `fd00:ec2::254`).
-- MCP no longer turns the Chrome sandbox off when `CI` is set. Pass `--no-sandbox` or set `ONE_FRAME_NO_SANDBOX=1`. The CLI still turns it off when `CI` is set.
-- The fixed Chrome 131 user agent is gone. Chrome sends its own.
-- A full-page capture taller than 16384px fails.
-- A custom Cloud base URL must be `https`, except `http` on localhost.
-- A name is resolved once, and Chrome connects to that address through a local proxy. In MCP mode the name is refused if any address in that answer is disallowed. If the first address cannot be reached, the next address from that answer is tried.
-- When `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` is set, that connection is sent through the proxy after the address check. A scheme-less `host:port` is treated as `http`. Any other value, such as `socks5://`, fails the capture instead of connecting directly. `NO_PROXY` still connects directly. A configured proxy used to be ignored.
-- Names are resolved on this machine before the connection, including for Cloud captures. A network where only the corporate proxy can resolve names cannot capture those names.
-- The extension leaves the page address and title out of an error report unless you check **Include page address and title**. The query and fragment are never included.
-- Private-window captures, and captures taken with history off, stay out of the history shelf.
 
 ## Quick start
 
@@ -138,13 +125,13 @@ Clients that use an `mcpServers` object (Claude Desktop, Cursor, Windsurf, and o
 `npx -y one-frame` installs the current release. To stay on the release you have reviewed, pin it:
 
 ```json
-"args": ["-y", "one-frame@3.0.0"]
+"args": ["-y", "one-frame@1.0.0"]
 ```
 
 Claude Code:
 
 ```sh
-claude mcp add one-frame -- npx -y one-frame@3.0.0
+claude mcp add one-frame -- npx -y one-frame@1.0.0
 ```
 
 Restart or reload the client after you save the config. The client must find `npx` (or

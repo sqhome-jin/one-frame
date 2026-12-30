@@ -33,12 +33,18 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { assertDistFresh, loadPuppeteer, serveDist } from '../../tests/browser/dist-server.mjs';
+import {
+  assertDistFresh,
+  chromeExtraArgs,
+  loadPuppeteer,
+  serveDist,
+} from '../../tests/browser/dist-server.mjs';
 
 const execFileP = promisify(execFile);
 
 const CHROME =
   process.env.CHROME_BIN ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME_EXTRA_ARGS = chromeExtraArgs();
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIST = join(ROOT, 'dist');
 const SHOTS_DIR = join(ROOT, 'scripts', 'shots');
@@ -215,7 +221,7 @@ function installPopupChromeStub(messages, seed) {
     tabs: {
       create: async () => ({ id: 1 }),
       update: async () => ({}),
-      query: async () => [{ id: 1, url: 'https://opentechcheck.com/' }],
+      query: async () => [{ id: 1, url: 'https://example.invalid/' }],
       remove: noop,
     },
     windows: { update: async () => ({}) },
@@ -430,9 +436,9 @@ async function renderRealCaptures(browser, base, messages) {
   await rm(CAPTURES_DIR, { recursive: true, force: true });
   await mkdir(CAPTURES_DIR, { recursive: true });
 
-  // The picture the editor and popup show: the same fake article
+  // The picture the editor and popup show: the same abstract wireframe
   // sample-page.html already stands in for elsewhere in this pipeline,
-  // screenshotted once so both surfaces show a real, plausible screenshot
+  // screenshotted once so both surfaces show a real, brand-neutral page
   // rather than a solid color rectangle.
   const sampleWork = await mkdtemp(join(tmpdir(), 'oss-shots-sample-'));
   const samplePng = join(sampleWork, 'sample.png');
@@ -444,6 +450,7 @@ async function renderRealCaptures(browser, base, messages) {
       '--hide-scrollbars',
       '--no-first-run',
       '--disable-extensions',
+      ...CHROME_EXTRA_ARGS,
       `--user-data-dir=${join(sampleWork, 'profile')}`,
       `--screenshot=${samplePng}`,
       `--window-size=${SAMPLE_PAGE.w},${SAMPLE_PAGE.h}`,
@@ -459,8 +466,8 @@ async function renderRealCaptures(browser, base, messages) {
     width: SAMPLE_PAGE.w,
     height: SAMPLE_PAGE.h,
     mode: 'full-page',
-    title: 'OpenTechCheck — see what websites are built with',
-    url: 'https://opentechcheck.com/',
+    title: 'One Frame — Wireframe page',
+    url: 'https://example.invalid/',
     capturedAt: SEED_TIME,
   };
   const editorSeed = {
@@ -494,8 +501,8 @@ async function renderRealCaptures(browser, base, messages) {
     await page.keyboard.press('r');
     await page.waitForSelector('.stylebar');
     await settle(100);
-    // The box frames the page's headline, and the arrow points at the first
-    // detected technology. At fit width the picture's scale and its top edge
+    // The box frames the wireframe headline, and the arrow points at the
+    // schematic panel beside it. At fit width the picture's scale and its top edge
     // follow the stage width only, so both axes are fractions of the width:
     // a toolbar that wraps in a long locale makes the stage shorter, and
     // fractions of its height would miss.
@@ -815,6 +822,7 @@ async function screenshotPoster(name, w, h, work) {
       '--hide-scrollbars',
       '--no-first-run',
       '--disable-extensions',
+      ...CHROME_EXTRA_ARGS,
       `--user-data-dir=${join(work, 'profile-' + name)}`,
       `--screenshot=${png}`,
       `--window-size=${w},${h}`,
@@ -899,8 +907,9 @@ async function renderPosters(browser) {
     }
 
     // Store gallery billboards (P0.4): five 1280x800 statements in huge type
-    // on saturated fields, no UI captures. English only — the founder uploads
-    // one global set. 24-bit PNG with no alpha, as the store requires.
+    // on Apple system palette fields, no UI captures. English only — the
+    // founder uploads one global set. 24-bit PNG with no alpha, as the store
+    // requires.
     if (LOCALE === 'en') {
       await mkdir(SLIDES_DIR, { recursive: true });
       for (let i = 1; i <= 5; i++) {
@@ -936,7 +945,7 @@ async function renderPosters(browser) {
       const out = join(STORE_DIR, `${outName}.jpg`);
       await sharp(png)
         .resize(w, h, { fit: 'cover' })
-        .flatten({ background: '#f2f0ea' })
+        .flatten({ background: '#f5f5f7' })
         .jpeg({ quality: 92 })
         .toFile(out);
       console.log(`✓ ${rel(out)} (${w}x${h})`);
@@ -970,7 +979,13 @@ async function main() {
       executablePath: CHROME,
       headless: true,
       userDataDir: join(work, 'profile'),
-      args: ['--no-first-run', '--no-default-browser-check', '--disable-gpu', '--hide-scrollbars'],
+      args: [
+        '--no-first-run',
+        '--no-default-browser-check',
+        '--disable-gpu',
+        '--hide-scrollbars',
+        ...CHROME_EXTRA_ARGS,
+      ],
     });
     await renderRealCaptures(browser, base, messages);
     await renderStoreShots();

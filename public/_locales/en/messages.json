@@ -2233,6 +2233,22 @@
     "message": "Browser",
     "description": "Editor beautify menu: macOS-style browser window shell style."
   },
+  "editorFrameChromeMode": {
+    "message": "Window theme",
+    "description": "Editor beautify menu: browser toolbar theme."
+  },
+  "editorChromeAuto": {
+    "message": "Auto",
+    "description": "Browser toolbar follows the background brightness."
+  },
+  "editorChromeDay": {
+    "message": "Day",
+    "description": "Light browser toolbar."
+  },
+  "editorChromeDark": {
+    "message": "Dark",
+    "description": "Dark browser toolbar."
+  },
   "editorFrameWidth": {
     "message": "Width",
     "description": "Editor beautify menu: frame width field group label (with resolved pixel value)."
