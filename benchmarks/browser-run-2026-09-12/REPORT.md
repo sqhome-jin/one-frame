@@ -25,7 +25,7 @@ Four mobile probes all returned valid PNGs, with 4.61s p50 and 10.51s maximum. T
 
 ## Visual findings
 
-- **OpenScreenShot desktop:** first full-page image contains the hero, feature sections, FAQ, and footer. Dimensions stayed 1440 x 5820 across all three runs. The mobile top-of-page review shows crowding/overlap in the hero's demo tabs; origin-page versus renderer causation was not isolated.
+- **One Frame desktop:** first full-page image contains the hero, feature sections, FAQ, and footer. Dimensions stayed 1440 x 5820 across all three runs. The mobile top-of-page review shows crowding/overlap in the hero's demo tabs; origin-page versus renderer causation was not isolated.
 - **ScreenshotOne:** all three baseline desktop images have blank illustration panels and article thumbnails below the fold. Its fetched HTML contains 10 images marked `loading="lazy"` out of 16 image tags.
 - **Astro:** all three baseline desktop images omit theme previews, some integration icons, and partner images. Its fetched HTML contains 41 images marked `loading="lazy"` out of 43 image tags.
 - **Daytona:** first desktop capture contains page structure and graphics but an empty computer-use panel; video completeness was not established. Mobile top-of-page capture includes a cookie-consent overlay. Desktop execution time varies considerably across runs; no cache or cold/warm attribution is possible from this endpoint alone.
@@ -53,12 +53,12 @@ Both initial PDF requests were rejected with HTTP 400 because the harness sent u
 
 Changing only the format to lowercase `a4` produced:
 
-| Page           | Result       | Complete request | Reported browser time | PDF pages |
-| -------------- | ------------ | ---------------: | --------------------: | --------: |
-| OpenScreenShot | Valid A4 PDF |            9.85s |                 5.94s |         6 |
-| MDN            | Valid A4 PDF |            3.07s |                 2.14s |         3 |
+| Page      | Result       | Complete request | Reported browser time | PDF pages |
+| --------- | ------------ | ---------------: | --------------------: | --------: |
+| One Frame | Valid A4 PDF |            9.85s |                 5.94s |         6 |
+| MDN       | Valid A4 PDF |            3.07s |                 2.14s |         3 |
 
-Poppler parsed both PDFs and rendered all nine pages for review. OpenScreenShot's hero splits awkwardly between pages 1 and 2; other sections also split at page boundaries. MDN uses a more readable print layout. Treat URL-to-PDF as browser print output, not a polished agency report. For the proposed product, generate a report template containing the captured images and metadata.
+Poppler parsed both PDFs and rendered all nine pages for review. One Frame's hero splits awkwardly between pages 1 and 2; other sections also split at page boundaries. MDN uses a more readable print layout. Treat URL-to-PDF as browser print output, not a polished agency report. For the proposed product, generate a report template containing the captured images and metadata.
 
 PDF metadata reports `HeadlessChrome/128.0.0.0` and `Skia/PDF m128`. This is metadata evidence only; browser-version support and rendering compatibility should be checked before committing to fidelity guarantees.
 

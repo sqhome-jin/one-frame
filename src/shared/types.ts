@@ -241,6 +241,8 @@ export interface Settings {
   /** Beautify frame (editor). Sliders are 0..100; see src/editor/frame.ts. */
   beautifyEnabled: boolean;
   beautifyStyle: 'border' | 'browser';
+  /** Browser-chrome appearance: follow background brightness, or fixed day/dark. */
+  beautifyChromeMode: ChromeMode;
   beautifyPadding: number;
   beautifyRadius: number;
   beautifyShadow: number;
@@ -248,6 +250,8 @@ export interface Settings {
   /** The named look those four came from, or null when they came from none. */
   beautifyLook: LookId | null;
 }
+
+export type ChromeMode = 'auto' | 'day' | 'dark';
 
 export const DEFAULT_SETTINGS: Settings = {
   defaultFormat: 'png',
@@ -275,7 +279,8 @@ export const DEFAULT_SETTINGS: Settings = {
   keepCaptureHistory: true,
   beautifyEnabled: false,
   beautifyStyle: 'border',
-  beautifyPadding: 40,
+  beautifyChromeMode: 'auto',
+  beautifyPadding: 48,
   beautifyRadius: 30,
   beautifyShadow: 45,
   beautifyBackground: { kind: 'preset', id: 'ink' },

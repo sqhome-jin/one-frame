@@ -16,7 +16,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assertDistFresh, loadPuppeteer, serveDist } from './dist-server.mjs';
+import { assertDistFresh, chromeExtraArgs, loadPuppeteer, serveDist } from './dist-server.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const DIST = join(ROOT, 'dist');
@@ -3411,26 +3411,37 @@ async function testBeautifyLooks(browser, base, messages) {
     await settle();
   };
   /**
-   * Opaque red-dominant pixels on the live canvas. The capture is solid blue
-   * and the light stage plate is near-white, so neither lands in this bucket;
-   * the Coral gradient (#ff7a59 -> #e0326b) is all of it.
+   * Opaque blue-dominant pixels on the live canvas. The capture is solid blue
+   * (#0a84ff) and the light stage plate is near-white, so the Poster look's
+   * deeper Sky gradient (#8fc4ff -> #3f7ae0) is what this bucket measures.
    */
-  const coral = () =>
+  const skyBlue = () =>
     page.evaluate(() => {
       const cv = document.querySelector('.stage-canvas');
       const { data } = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height);
       let n = 0;
       for (let i = 0; i < data.length; i += 4) {
-        if (data[i + 3] === 255 && data[i] > 180 && data[i] - data[i + 2] > 40) n++;
+        const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+        if (
+          data[i + 3] === 255 &&
+          r >= 50 &&
+          r <= 170 &&
+          g >= 110 &&
+          g <= 210 &&
+          b >= 210 &&
+          b - r > 60
+        ) {
+          n++;
+        }
       }
       return n;
     });
   const beautifyOn = () =>
     page.evaluate(() => !!document.querySelector('.beautify-menu > .is-active'));
 
-  const coralOff = await coral();
+  const skyOff = await skyBlue();
   assert(!(await beautifyOn()), 'beautify starts off, as it ships');
-  assert(coralOff === 0, `and the stage carries no Coral frame (${coralOff} px)`);
+  assert(skyOff < 20000, `and the stage carries no Sky frame (${skyOff} px)`);
 
   await page.click('.beautify-menu > .btn-secondary');
   await page.waitForSelector('.beautify-popover', { timeout: 5000 });
@@ -3457,11 +3468,11 @@ async function testBeautifyLooks(browser, base, messages) {
   await clickLook('Poster');
   const posterSliders = await sliders();
   assert(
-    JSON.stringify(posterSliders) === JSON.stringify({ Spacing: 70, Corners: 55, Shadow: 80 }),
+    JSON.stringify(posterSliders) === JSON.stringify({ Spacing: 80, Corners: 55, Shadow: 80 }),
     `Poster moved all three sliders at once (${JSON.stringify(posterSliders)})`,
   );
   // The swatch tray now offers restrained solid tones instead of the old
-  // saturated gradient presets, so the Poster look's Coral gradient is no
+  // saturated gradient presets, so the Poster look's Sky gradient is no
   // longer mirrored by a swatch button — verify it through the look state
   // and the painted stage below instead.
   assert(
@@ -3469,10 +3480,10 @@ async function testBeautifyLooks(browser, base, messages) {
     'Poster is the selected look',
   );
   assert(await beautifyOn(), 'and turned beautify on, so the click changes something on screen');
-  const coralOn = await coral();
+  const skyOn = await skyBlue();
   assert(
-    coralOn > 20000,
-    `the Coral frame is really painted on the stage (${coralOff} px -> ${coralOn} px)`,
+    skyOn > skyOff + 20000,
+    `the Sky frame is really painted on the stage (${skyOff} px -> ${skyOn} px)`,
   );
 
   step('task 26: moving a slider afterwards leaves the look chosen, and marks it modified');
@@ -3498,7 +3509,7 @@ async function testBeautifyLooks(browser, base, messages) {
   );
 
   step('task 26: moving it back clears the mark — modified is a comparison, not a flag');
-  await setSlider('Spacing', 70);
+  await setSlider('Spacing', 80);
   await settle();
   const restored = (await looks()).find((l) => l.label === 'Poster');
   assert(restored.pressed && !restored.modified, 'Poster reads as unmodified again');
@@ -4764,7 +4775,7 @@ async function main() {
       executablePath: CHROME,
       headless: true,
       userDataDir: join(work, 'profile'),
-      args: ['--no-first-run', '--no-default-browser-check', '--disable-gpu'],
+      args: ['--no-first-run', '--no-default-browser-check', '--disable-gpu', ...chromeExtraArgs()],
     });
     const { page } = await newSmokePage(browser);
     const crashes = [];

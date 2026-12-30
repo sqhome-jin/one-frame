@@ -1,8 +1,9 @@
 ---
 /**
- * The "ink viewfinder" brand mark — same artwork as media/brand-mark.svg and
- * src/shared/BrandMark.tsx. Brand colors are fixed, not themed: the mark is the
- * paper tile in both light and dark. One copy for the whole site.
+ * The "stacked frames" brand mark — same artwork as media/brand-mark.svg and
+ * src/shared/BrandMark.tsx. Brand colors are fixed, not themed: the system-blue
+ * squircle carries two offset white frames in both light and dark. One copy for
+ * the whole site.
  */
 interface Props {
   size?: number;
@@ -20,22 +21,39 @@ const { size = 26, class: className } = Astro.props;
   aria-hidden="true"
   focusable="false"
 >
-  <rect x="6" y="6" width="116" height="116" rx="30" fill="#FAFAF7"></rect>
-  <rect
-    x="7.5"
-    y="7.5"
-    width="113"
-    height="113"
-    rx="28.5"
+  <defs>
+    <linearGradient id="of-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A84FF"></stop>
+      <stop offset="1" stop-color="#0066CC"></stop>
+    </linearGradient>
+  </defs>
+  <path
+    d="M40 4 L88 4 C114 4 124 14 124 40 L124 88 C124 114 114 124 88 124 L40 124 C14 124 4 114 4 88 L4 40 C4 14 14 4 40 4 Z"
+    fill="url(#of-blue)"></path>
+  <path
+    d="M40 6 L88 6 C112 6 122 16 122 40 L122 88 C122 112 112 122 88 122 L40 122 C16 122 6 112 6 88 L6 40 C6 16 16 6 40 6 Z"
     fill="none"
-    stroke="#1B1A17"
-    stroke-width="3"
-    opacity="0.14"></rect>
-  <g stroke="#1B1A17" stroke-width="11" stroke-linecap="round" fill="none">
-    <path d="M30 46 v-8 a8 8 0 0 1 8 -8 h8"></path>
-    <path d="M82 30 h8 a8 8 0 0 1 8 8 v8"></path>
-    <path d="M98 82 v8 a8 8 0 0 1 -8 8 h-8"></path>
-    <path d="M46 98 h-8 a8 8 0 0 1 -8 -8 v-8"></path>
-  </g>
-  <circle cx="64" cy="64" r="13" fill="#E8503A"></circle>
+    stroke="#FFFFFF"
+    stroke-width="1.5"
+    opacity="0.28"></path>
+  <rect
+    x="38"
+    y="26"
+    width="64"
+    height="64"
+    rx="17"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="9.5"
+    opacity="0.52"></rect>
+  <rect
+    x="26"
+    y="38"
+    width="64"
+    height="64"
+    rx="17"
+    fill="#FFFFFF"
+    fill-opacity="0.14"
+    stroke="#FFFFFF"
+    stroke-width="9.5"></rect>
 </svg>

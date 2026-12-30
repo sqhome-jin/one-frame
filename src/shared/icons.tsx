@@ -1,4 +1,4 @@
-/** SF Symbols-style line icons on a 24x24 grid: 1.8px stroke, round cap/join,
+/** SF Symbols-style line icons on a 24x24 grid: 1.75px stroke, round cap/join,
  * no bundled icon font or network. Visual language follows site/src/lib/icons.ts.
  * Existing semantic exports keep every control and accessible label intact.
  */
@@ -14,7 +14,7 @@ function SfIcon({ size = 20, children }: IconProps & { children: preact.Componen
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      stroke-width={1.8}
+      stroke-width={1.75}
       stroke-linecap="round"
       stroke-linejoin="round"
       aria-hidden="true"
@@ -28,8 +28,8 @@ function SfIcon({ size = 20, children }: IconProps & { children: preact.Componen
 export function IconSelect(props: IconProps) {
   return (
     <SfIcon {...props}>
-      <path d="M5 3l6.5 16 2.2-6.3 6.3-2.2L5 3z" />
-      <path d="M13.7 12.7L18 17" />
+      <path d="M5.2 3.5l6.2 15.4 2.1-5.9 5.9-2.1L5.2 3.5z" />
+      <path d="M13.5 12.9l4.2 4.2" />
     </SfIcon>
   );
 }
@@ -37,8 +37,35 @@ export function IconSelect(props: IconProps) {
 export function IconRectangle(props: IconProps) {
   return (
     <SfIcon {...props}>
-      <rect x="3" y="4" width="18" height="16" rx="2.5" />
-      <path d="M3 9h18" />
+      <rect x="3" y="4.5" width="18" height="15" rx="3.5" />
+      <path d="M3 9.5h18M6.5 7h.01M9 7h.01" />
+    </SfIcon>
+  );
+}
+
+/** Day / auto / dark appearance symbols for the browser chrome control. */
+export function IconDay(props: IconProps) {
+  return (
+    <SfIcon {...props}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </SfIcon>
+  );
+}
+
+export function IconDark(props: IconProps) {
+  return (
+    <SfIcon {...props}>
+      <path d="M19.4 14.6A7.8 7.8 0 0 1 9.4 4.6a8 8 0 1 0 10 10z" />
+    </SfIcon>
+  );
+}
+
+export function IconAuto(props: IconProps) {
+  return (
+    <SfIcon {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 3.5a8.5 8.5 0 0 1 0 17V3.5z" fill="currentColor" stroke="none" />
     </SfIcon>
   );
 }

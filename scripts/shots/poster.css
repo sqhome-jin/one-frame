@@ -1,10 +1,10 @@
 /* Shared poster styles for the marketing shots.
  *
- * One art direction for the whole set: a warm paper ground with a coral and
- * amber wash and a fine grain, and one browser window that sits low in the
- * frame and runs off its bottom edge. The captures inside the window are real
- * screenshots of dist/ (see render.mjs); everything in this file is the
- * chrome around them. */
+ * One art direction for the whole set: a cool neutral Apple-style ground with
+ * a soft system-blue wash and fine grain, and a browser window with the same
+ * day/dark chrome as src/editor/frame.ts's paintBrowserChrome. The captures
+ * inside the window are real screenshots of dist/ (see render.mjs); everything
+ * in this file is the chrome around them. */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -16,9 +16,9 @@ body {
   overflow: hidden;
 }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  background: #f4f1ea;
-  color: #1b1a17;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
   position: relative;
 }
 
@@ -27,55 +27,115 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(110% 80% at 0% 0%, rgba(232, 80, 58, 0.22), rgba(232, 80, 58, 0) 60%),
-    radial-gradient(90% 80% at 100% 100%, rgba(245, 166, 35, 0.26), rgba(245, 166, 35, 0) 60%),
-    linear-gradient(160deg, #f9f6f0 0%, #f1ece2 100%);
+    radial-gradient(100% 80% at 0% 0%, rgba(10, 132, 255, 0.14), rgba(10, 132, 255, 0) 62%),
+    radial-gradient(90% 80% at 100% 100%, rgba(90, 200, 250, 0.16), rgba(90, 200, 250, 0) 60%),
+    linear-gradient(160deg, #fbfbfd 0%, #eef0f4 100%);
 }
 .ground.mirror {
   background:
-    radial-gradient(110% 80% at 100% 0%, rgba(232, 80, 58, 0.22), rgba(232, 80, 58, 0) 60%),
-    radial-gradient(90% 80% at 0% 100%, rgba(245, 166, 35, 0.26), rgba(245, 166, 35, 0) 60%),
-    linear-gradient(200deg, #f9f6f0 0%, #f1ece2 100%);
+    radial-gradient(100% 80% at 100% 0%, rgba(10, 132, 255, 0.14), rgba(10, 132, 255, 0) 62%),
+    radial-gradient(90% 80% at 0% 100%, rgba(90, 200, 250, 0.16), rgba(90, 200, 250, 0) 60%),
+    linear-gradient(200deg, #fbfbfd 0%, #eef0f4 100%);
 }
 /* film grain, so the wash never reads as a flat vector fill */
 .ground::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: multiply;
 }
 
-/* ---- Browser window ---- */
+/* ---- Browser window: day / dark chrome tokens ---- */
 .window {
+  --chrome-bar: #eceef1;
+  --chrome-divider: #d1d5db;
+  --chrome-pill: #ffffff;
+  --chrome-pill-border: #d5d9df;
+  --chrome-icon: #7c828d;
+  --chrome-text: #6e6e76;
+  --chrome-light-border: rgba(0, 0, 0, 0.12);
+  --chrome-lights: #ff5f57, #febc2e, #28c840;
   position: absolute;
-  background: #fffdf8;
-  border-radius: 14px;
+  background: #ffffff;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow:
-    0 0 0 1px rgba(27, 26, 23, 0.1),
-    0 1px 2px rgba(27, 26, 23, 0.06),
-    0 24px 48px -20px rgba(27, 26, 23, 0.32),
-    0 60px 100px -40px rgba(120, 40, 20, 0.22);
+    0 0 0 1px rgba(29, 29, 31, 0.1),
+    0 2px 6px rgba(29, 29, 31, 0.06),
+    0 24px 48px -20px rgba(29, 29, 31, 0.26),
+    0 56px 96px -40px rgba(10, 132, 255, 0.14);
+}
+.window.dark {
+  --chrome-bar: #2c3644;
+  --chrome-divider: #1d2530;
+  --chrome-pill: #222b37;
+  --chrome-pill-border: #1d2530;
+  --chrome-icon: #d6dce6;
+  --chrome-text: #d6dce6;
+  --chrome-light-border: rgba(0, 0, 0, 0.28);
+  --chrome-lights: #ff6961, #ffd60a, #30d158;
 }
 .window-top {
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 42px;
+  gap: 10px;
+  height: 44px;
   padding: 0 14px;
-  background: #f5f2ec;
-  border-bottom: 1px solid #e3ded4;
+  background: var(--chrome-bar);
+  border-bottom: 1px solid var(--chrome-divider);
+}
+/* Back / forward / reload, echoing paintBrowserChrome. */
+.window-top::before {
+  content: '';
+  flex: 0 0 66px;
+  height: 16px;
+  background-color: var(--chrome-icon);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='16' viewBox='0 0 66 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4 7 8l4 4M33 4l4 4-4 4'/%3E%3Cpath d='M55 5.5A4 4 0 1 0 56 11'/%3E%3C/svg%3E")
+    no-repeat left center / 66px 16px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='16' viewBox='0 0 66 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4 7 8l4 4M33 4l4 4-4 4'/%3E%3Cpath d='M55 5.5A4 4 0 1 0 56 11'/%3E%3C/svg%3E")
+    no-repeat left center / 66px 16px;
+}
+/* Bookmark star and three-dot menu. */
+.window-top::after {
+  content: '';
+  flex: 0 0 34px;
+  height: 16px;
+  background-color: var(--chrome-icon);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='16' viewBox='0 0 34 16' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 3 1.4 2.9 3.2.5-2.3 2.2.6 3.2L8 10.3l-2.9 1.5.6-3.2-2.3-2.2 3.2-.5z'/%3E%3Ccircle cx='26' cy='8' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='26' cy='4' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='26' cy='12' r='1.1' fill='%23000' stroke='none'/%3E%3C/svg%3E")
+    no-repeat right center / 34px 16px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='16' viewBox='0 0 34 16' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 3 1.4 2.9 3.2.5-2.3 2.2.6 3.2L8 10.3l-2.9 1.5.6-3.2-2.3-2.2 3.2-.5z'/%3E%3Ccircle cx='26' cy='8' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='26' cy='4' r='1.1' fill='%23000' stroke='none'/%3E%3Ccircle cx='26' cy='12' r='1.1' fill='%23000' stroke='none'/%3E%3C/svg%3E")
+    no-repeat right center / 34px 16px;
 }
 .lights {
   display: flex;
+  flex: 0 0 auto;
   gap: 6px;
+  order: -1;
 }
 .lights i {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #d3cec3;
+  border: 0.75px solid var(--chrome-light-border);
+}
+.lights i:nth-child(1) {
+  background: #ff5f57;
+}
+.lights i:nth-child(2) {
+  background: #febc2e;
+}
+.lights i:nth-child(3) {
+  background: #28c840;
+}
+.window.dark .lights i:nth-child(1) {
+  background: #ff6961;
+}
+.window.dark .lights i:nth-child(2) {
+  background: #ffd60a;
+}
+.window.dark .lights i:nth-child(3) {
+  background: #30d158;
 }
 .urlbar {
   flex: 1;
@@ -85,12 +145,15 @@ body {
   height: 28px;
   max-width: 460px;
   margin: 0 auto;
-  padding: 0 12px;
+  padding: 0 12px 0 26px;
   border-radius: 999px;
-  background: #fff;
-  border: 1px solid #e3ded4;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%237c828d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E")
+      no-repeat 10px center / 11px 11px,
+    var(--chrome-pill);
+  border: 1px solid var(--chrome-pill-border);
   font-size: 12px;
-  color: #6d685e;
+  color: var(--chrome-text);
   white-space: nowrap;
 }
 /* the extension's toolbar icon, which the popup hangs from */
@@ -98,10 +161,11 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: #e9e6df;
+  background: rgba(120, 120, 128, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
+  order: 1;
 }
 .window-body {
   position: relative;
@@ -121,9 +185,9 @@ body {
   overflow: hidden;
   background: #fff;
   box-shadow:
-    0 0 0 1px rgba(27, 26, 23, 0.12),
-    0 2px 6px rgba(27, 26, 23, 0.08),
-    0 32px 64px -20px rgba(27, 26, 23, 0.45);
+    0 0 0 1px rgba(29, 29, 31, 0.12),
+    0 2px 6px rgba(29, 29, 31, 0.08),
+    0 32px 64px -20px rgba(29, 29, 31, 0.4);
 }
 .popup img {
   display: block;
@@ -150,19 +214,19 @@ h1 {
   letter-spacing: -0.025em;
 }
 h1 .muted {
-  color: #7a7468;
+  color: #6e6e73;
 }
 .sub {
   font-size: 14px;
   line-height: 1.55;
-  color: #55503f;
+  color: #55555c;
 }
 .langs {
   margin: 10px 0 0;
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: rgba(63, 58, 48, 0.62);
+  color: rgba(29, 29, 31, 0.58);
 }
 
 .chips {
@@ -176,9 +240,9 @@ h1 .muted {
   gap: 6px;
   font-size: 11px;
   font-weight: 600;
-  color: #3f3a30;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(27, 26, 23, 0.12);
+  color: #1d1d1f;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(29, 29, 31, 0.1);
   border-radius: 999px;
   padding: 5px 11px;
 }
@@ -186,5 +250,5 @@ h1 .muted {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #e8503a;
+  background: #0a84ff;
 }

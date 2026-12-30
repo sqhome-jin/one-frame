@@ -177,11 +177,19 @@ export function drawExportFrame(
   const m = inputs.frameMetrics;
   ctx.clearRect(0, 0, W, H);
   ctx.save();
-  ctx.translate(m.pad, m.pad);
+  ctx.translate(m.offsetX, m.offsetY);
+  ctx.scale(m.contentScale, m.contentScale);
 
   // `paintFrame` paints nothing when the metrics say the frame is off, so a
   // disabled frame needs no guard here.
-  paintFrame(ctx, m, inputs.frame.background, 1, inputs.frame.style);
+  paintFrame(
+    ctx,
+    m,
+    inputs.frame.background,
+    m.contentScale,
+    inputs.frame.style,
+    inputs.frame.chromeMode,
+  );
 
   ctx.save();
   clipToFrame(ctx, m, inputs.frame.style);

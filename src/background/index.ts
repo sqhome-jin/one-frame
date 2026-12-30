@@ -404,7 +404,7 @@ let countdownActive = false;
  * resets the MV3 idle timer, so a ≤10s countdown can't kill the worker.
  */
 async function runCountdown(seconds: number): Promise<void> {
-  await chrome.action.setBadgeBackgroundColor({ color: '#e8503a' });
+  await chrome.action.setBadgeBackgroundColor({ color: '#0A84FF' });
   await chrome.action.setBadgeTextColor({ color: '#ffffff' });
   for (let s = seconds; s > 0; s--) {
     await chrome.action.setBadgeText({ text: String(s) });
@@ -1017,7 +1017,7 @@ const ERROR_BADGE_MS = 6000;
  * stands; `setTitle('')` then puts the manifest title back.
  */
 async function flashErrorBadge(message: string): Promise<void> {
-  await chrome.action.setBadgeBackgroundColor({ color: '#e8503a' });
+  await chrome.action.setBadgeBackgroundColor({ color: '#FF3B30' });
   await chrome.action.setBadgeTextColor({ color: '#ffffff' });
   await chrome.action.setBadgeText({ text: '!' });
   // Read the title back rather than restoring '': an empty title is its own

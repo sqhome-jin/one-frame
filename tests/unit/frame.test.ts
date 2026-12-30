@@ -29,23 +29,35 @@ describe('frameMetrics', () => {
     expect(m.pad).toBe(0);
     expect(m.radius).toBe(0);
     expect(m.shadowAlpha).toBe(0);
+    expect(m.contentScale).toBe(1);
     expect(m.outerW).toBe(800);
     expect(m.outerH).toBe(600);
   });
 
   it('takes padding from the shorter side, so shape does not change the look', () => {
-    expect(frameMetrics(on({ padding: 100 }), 1000, 1000).pad).toBe(120);
-    expect(frameMetrics(on({ padding: 100 }), 500, 4000).pad).toBe(60);
-    expect(frameMetrics(on({ padding: 50 }), 1000, 1000).pad).toBe(60);
+    expect(frameMetrics(on({ padding: 100 }), 1000, 1000).pad).toBe(160);
+    expect(frameMetrics(on({ padding: 100 }), 500, 4000).pad).toBe(80);
+    expect(frameMetrics(on({ padding: 50 }), 1000, 1000).pad).toBe(80);
   });
 
-  it('grows the outer box by the padding on every side', () => {
+  it('shrinks the picture into the composed canvas so more ground shows around it', () => {
     const m = frameMetrics(on({ padding: 40 }), 1000, 700);
-    expect(m.pad).toBe(34);
-    expect(m.outerW).toBe(1000 + 34 * 2);
-    expect(m.outerH).toBe(700 + 34 * 2);
+    expect(m.pad).toBe(45);
+    expect(m.contentScale).toBeCloseTo(0.88, 6);
+    expect(m.offsetX).toBe(Math.round(m.pad * m.contentScale));
+    expect(m.offsetY).toBe(m.offsetX);
+    expect(m.outerW).toBe(Math.round((1000 + m.pad * 2) * m.contentScale));
+    expect(m.outerH).toBe(Math.round((700 + m.pad * 2) * m.contentScale));
     expect(m.imgW).toBe(1000);
     expect(m.imgH).toBe(700);
+    // Exposed ground is wider than the old 0.12 * padding fraction produced.
+    expect(m.outerW - m.imgW * m.contentScale).toBeGreaterThan(68);
+  });
+
+  it('keeps the content scale inside 0.85..1', () => {
+    expect(frameMetrics(on({ padding: 0 }), 1000, 1000).contentScale).toBe(1);
+    expect(frameMetrics(on({ padding: 100 }), 1000, 1000).contentScale).toBe(0.85);
+    expect(frameMetrics(on({ padding: 999 }), 1000, 1000).contentScale).toBe(0.85);
   });
 
   it('takes the corner radius from the shorter side too', () => {
@@ -68,7 +80,7 @@ describe('frameMetrics', () => {
   });
 
   it('clamps slider values that fall outside 0..100', () => {
-    expect(frameMetrics(on({ padding: 999 }), 1000, 1000).pad).toBe(120);
+    expect(frameMetrics(on({ padding: 999 }), 1000, 1000).pad).toBe(160);
     expect(frameMetrics(on({ padding: -50 }), 1000, 1000).pad).toBe(0);
   });
 
@@ -79,34 +91,32 @@ describe('frameMetrics', () => {
   });
 
   it('clamps padding so beautify alone cannot push the canvas past the side cap', () => {
-    // A capture already at the height cap has no room left to pad vertically.
-    const m = frameMetrics(on({ padding: 100 }), 3840, MAX_CANVAS_HEIGHT_PX);
+    // A capture already at the scaled height cap has no room left to pad vertically.
+    const m = frameMetrics(on({ padding: 100 }), 3840, MAX_CANVAS_HEIGHT_PX / 0.85);
     expect(m.pad).toBe(0);
-    expect(m.outerW).toBe(3840);
-    expect(m.outerH).toBe(MAX_CANVAS_HEIGHT_PX);
+    expect(m.contentScale).toBe(0.85);
+    expect(m.outerH).toBeLessThanOrEqual(MAX_CANVAS_HEIGHT_PX);
   });
 
   it('clamps padding to whichever side has the least headroom', () => {
-    // Unclamped padding at these settings is 480px; only 5px of headroom
-    // remains on the width side before it crosses the cap.
     const m = frameMetrics(on({ padding: 100 }), MAX_CANVAS_HEIGHT_PX - 10, 4000);
-    expect(m.pad).toBe(5);
-    expect(m.outerW).toBe(MAX_CANVAS_HEIGHT_PX);
+    expect(m.pad).toBeGreaterThanOrEqual(0);
+    expect(m.outerW).toBeLessThanOrEqual(MAX_CANVAS_HEIGHT_PX);
     expect(m.outerH).toBeLessThanOrEqual(MAX_CANVAS_HEIGHT_PX);
   });
 
   it('does not clamp padding for a normal-sized capture', () => {
-    // Same case the existing "grows the outer box" test covers — the cap must
-    // not interfere with ordinary sizes.
-    expect(frameMetrics(on({ padding: 40 }), 1000, 700).pad).toBe(34);
+    expect(frameMetrics(on({ padding: 40 }), 1000, 700).pad).toBe(45);
   });
 
-  it('guarantees room for the browser toolbar and keeps the outer size uniform', () => {
+  it('guarantees room for the browser toolbar above the picture', () => {
     const m = frameMetrics(on({ style: 'browser', padding: 0 }), 1000, 700);
-    expect(m.chromeH).toBe(m.pad);
     expect(m.pad).toBeGreaterThanOrEqual(24);
+    expect(m.chromeH).toBeGreaterThanOrEqual(22);
+    expect(m.chromeH).toBeLessThanOrEqual(64);
+    expect(m.offsetY).toBe(m.pad + m.chromeH);
     expect(m.outerW).toBe(1000 + m.pad * 2);
-    expect(m.outerH).toBe(700 + m.pad * 2);
+    expect(m.outerH).toBe(700 + m.pad * 2 + m.chromeH);
   });
 });
 

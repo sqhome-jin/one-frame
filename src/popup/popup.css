@@ -129,7 +129,7 @@ body:has(.app-settings-page) {
   display: flex;
   align-items: center;
   gap: var(--s-3);
-  min-height: 60px;
+  min-height: 56px;
   padding: var(--s-2) var(--s-3);
   border: none;
   border-radius: 0;
@@ -182,9 +182,9 @@ body:has(.app-settings-page) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-sm);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-md);
   background: var(--accent-subtle);
   color: var(--accent-ink);
   box-shadow: inset 0 1px 0 var(--inner-highlight);
@@ -192,14 +192,10 @@ body:has(.app-settings-page) {
   transition: color var(--dur-mid) var(--ease-out);
 }
 
-.modes .mode-card:nth-child(2) .mode-icon {
-  background: color-mix(in srgb, var(--brand-yellow) 30%, var(--surface-1));
-  color: var(--text-1);
-}
-
+.modes .mode-card:nth-child(2) .mode-icon,
 .modes .mode-card:nth-child(3) .mode-icon {
-  background: color-mix(in srgb, var(--brand-green) 22%, var(--surface-1));
-  color: var(--text-1);
+  background: color-mix(in srgb, var(--accent-subtle) 78%, var(--surface-1));
+  color: var(--accent-ink);
 }
 
 .mode-card:hover .mode-icon,
@@ -1022,9 +1018,10 @@ label.settings-row .settings-label {
   outline: 2px solid var(--border-focus);
   outline-offset: 1px;
 }
-/* System Settings' selected sidebar row: system blue with white/ink label. */
+/* System Settings' selected sidebar row: accessible system-blue ink with a
+   white/ink label (≤4.5:1 contrast in both light and dark themes). */
 .rail-link[aria-selected='true'] {
-  background: var(--accent);
+  background: var(--accent-ink);
   color: var(--on-accent);
   font-weight: 600;
 }

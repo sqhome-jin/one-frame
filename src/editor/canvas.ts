@@ -32,7 +32,14 @@ import {
 import { drawCropHandles } from './crop';
 import { drawStitchSeamHandles, seamDrawRuns, type SeamAdjustment } from './seams';
 import { centerView, clampZoom, fitZoom, fitWidthView, scrollView, FIT_PADDING } from './viewport';
-import { clipToFrame, DEFAULT_FRAME, frameMetrics, paintFrame, type FrameOptions } from './frame';
+import {
+  clipToFrame,
+  DEFAULT_FRAME,
+  frameMetrics,
+  paintFrame,
+  type FrameMetrics,
+  type FrameOptions,
+} from './frame';
 import { rgbToHex } from './eyedropper';
 
 /**
@@ -296,6 +303,18 @@ export class CanvasController {
     return Math.max(1, composedHeight(this.bands, this.image.naturalHeight));
   }
 
+  /** Frame metrics for the current picture, with a neutral fallback before load. */
+  private metrics(): FrameMetrics {
+    const w = this.image?.naturalWidth ?? 1;
+    const ih = this.image ? this.composedImageHeight() : 1;
+    return frameMetrics(this.frame, w, ih);
+  }
+
+  /** Scale applied to the picture inside the composed canvas (1 when beautify is off). */
+  private effectiveScale(): number {
+    return this.frame.enabled ? this.metrics().contentScale : 1;
+  }
+
   resize(): void {
     const rect = this.canvas.getBoundingClientRect();
     this.dpr = window.devicePixelRatio || 1;
@@ -306,10 +325,12 @@ export class CanvasController {
       return;
     }
     if (this.image && this.fitMode === 'width') {
-      const m = frameMetrics(this.frame, this.image.naturalWidth, this.composedImageHeight());
-      const scrolled = Math.max(0, (FIT_PADDING - this.view.panY) / this.view.zoom + m.pad);
+      const m = this.metrics();
+      const scale = this.effectiveScale();
+      const scrolled =
+        Math.max(0, (FIT_PADDING - this.view.panY) / (this.view.zoom * scale)) + m.pad + m.chromeH;
       this.fitWidth();
-      this.scrollBy(0, scrolled * this.view.zoom);
+      this.scrollBy(0, scrolled * this.view.zoom * scale);
       return;
     }
     this.render();
@@ -320,10 +341,10 @@ export class CanvasController {
     if (!this.image) return;
     const rect = this.canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
-    const m = frameMetrics(this.frame, this.image.naturalWidth, this.composedImageHeight());
+    const m = this.metrics();
     const zoom = fitZoom(rect.width, rect.height, m.outerW, m.outerH);
     this.fitMode = 'page';
-    this.view = centerView(rect.width, rect.height, m.outerW, m.outerH, m.pad, zoom);
+    this.view = centerView(rect.width, rect.height, m.outerW, m.outerH, m.offsetX, zoom, m.offsetY);
     this.render();
     this.onViewChange?.();
   }
@@ -333,9 +354,9 @@ export class CanvasController {
     if (!this.image) return;
     const rect = this.canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
-    const m = frameMetrics(this.frame, this.image.naturalWidth, this.composedImageHeight());
+    const m = this.metrics();
     this.fitMode = 'width';
-    this.view = fitWidthView(rect.width, rect.height, m.outerW, m.outerH, m.pad);
+    this.view = fitWidthView(rect.width, rect.height, m.outerW, m.outerH, m.offsetX, m.offsetY);
     this.render();
     this.onViewChange?.();
   }
@@ -360,9 +381,9 @@ export class CanvasController {
   resetZoom(): void {
     if (!this.image) return;
     const rect = this.canvas.getBoundingClientRect();
-    const m = frameMetrics(this.frame, this.image.naturalWidth, this.composedImageHeight());
+    const m = this.metrics();
     this.fitMode = null;
-    this.view = centerView(rect.width, rect.height, m.outerW, m.outerH, m.pad, 1);
+    this.view = centerView(rect.width, rect.height, m.outerW, m.outerH, m.offsetX, 1, m.offsetY);
     this.render();
     this.onViewChange?.();
   }
@@ -370,8 +391,18 @@ export class CanvasController {
   scrollBy(dx: number, dy: number): void {
     if (!this.image) return;
     const rect = this.canvas.getBoundingClientRect();
-    const m = frameMetrics(this.frame, this.image.naturalWidth, this.composedImageHeight());
-    this.view = scrollView(this.view, rect.width, rect.height, m.outerW, m.outerH, m.pad, dx, dy);
+    const m = this.metrics();
+    this.view = scrollView(
+      this.view,
+      rect.width,
+      rect.height,
+      m.outerW,
+      m.outerH,
+      m.offsetX,
+      dx,
+      dy,
+      m.offsetY,
+    );
     this.render();
     this.onViewChange?.();
   }
@@ -401,7 +432,8 @@ export class CanvasController {
    * is drawn over the composed picture and it rasterises from it.
    */
   toComposedPoint(sx: number, sy: number): Point {
-    return { x: (sx - this.view.panX) / this.view.zoom, y: (sy - this.view.panY) / this.view.zoom };
+    const z = this.view.zoom * this.effectiveScale();
+    return { x: (sx - this.view.panX) / z, y: (sy - this.view.panY) / z };
   }
 
   /**
@@ -412,7 +444,8 @@ export class CanvasController {
    * {@link projectAt} instead.
    */
   toScreenComposed(cx: number, cy: number): Point {
-    return { x: cx * this.view.zoom + this.view.panX, y: cy * this.view.zoom + this.view.panY };
+    const z = this.view.zoom * this.effectiveScale();
+    return { x: cx * z + this.view.panX, y: cy * z + this.view.panY };
   }
 
   /**
@@ -429,9 +462,10 @@ export class CanvasController {
   projectAt(anchorY: number): ((x: number, y: number) => Point) | null {
     if (inBand(this.bands, anchorY)) return null;
     const dy = cutAbove(this.bands, anchorY);
+    const z = this.view.zoom * this.effectiveScale();
     return (x: number, y: number) => ({
-      x: x * this.view.zoom + this.view.panX,
-      y: (y - dy) * this.view.zoom + this.view.panY,
+      x: x * z + this.view.panX,
+      y: (y - dy) * z + this.view.panY,
     });
   }
 
@@ -527,9 +561,10 @@ export class CanvasController {
     ctx.clearRect(0, 0, rect.width, rect.height);
     if (!img) return;
     const ih = this.composedImageHeight();
-    const m = frameMetrics(this.frame, img.naturalWidth, ih);
-    const sw = img.naturalWidth * this.view.zoom;
-    const sh = ih * this.view.zoom;
+    const m = this.metrics();
+    const z = this.view.zoom * (this.frame.enabled ? m.contentScale : 1);
+    const sw = img.naturalWidth * z;
+    const sh = ih * z;
 
     if (this.frame.enabled) {
       // A transparent background still needs the checkerboard, so alpha reads
@@ -537,8 +572,8 @@ export class CanvasController {
       if (this.frame.background.kind === 'transparent') {
         drawCheckerboard(
           ctx,
-          this.view.panX - m.pad * this.view.zoom,
-          this.view.panY - m.pad * this.view.zoom,
+          this.view.panX - m.offsetX * this.view.zoom,
+          this.view.panY - m.offsetY * this.view.zoom,
           m.outerW * this.view.zoom,
           m.outerH * this.view.zoom,
           this.stagePlate,
@@ -547,12 +582,20 @@ export class CanvasController {
       }
       ctx.save();
       ctx.translate(this.view.panX, this.view.panY);
-      ctx.scale(this.view.zoom, this.view.zoom);
+      ctx.scale(z, z);
       // shadowBlur/shadowOffsetY ignore the transform matrix, and the context
       // already carries the device pixel ratio from setTransform in render(),
       // so the scale passed here must include dpr too, or the shadow drifts
-      // from the export (which composes at 1x with no dpr) on a Retina display.
-      paintFrame(ctx, m, this.frame.background, this.view.zoom * this.dpr, this.frame.style);
+      // from the export (which composes at contentScale with no dpr) on a
+      // Retina display.
+      paintFrame(
+        ctx,
+        m,
+        this.frame.background,
+        z * this.dpr,
+        this.frame.style,
+        this.frame.chromeMode,
+      );
       ctx.restore();
     } else {
       // Shadow behind the image rect, so a light screenshot keeps an edge.
@@ -576,7 +619,7 @@ export class CanvasController {
 
     ctx.save();
     ctx.translate(this.view.panX, this.view.panY);
-    ctx.scale(this.view.zoom, this.view.zoom);
+    ctx.scale(z, z);
     // Unconditional, matching composeFinal(): the picture is a fixed
     // rectangle regardless of whether the beautify frame is on. Gating this
     // on frame.enabled used to let an annotation dragged past the image's
@@ -585,7 +628,7 @@ export class CanvasController {
     // whichever behaviour a user saw depended on which surface they looked
     // at, and only one of the two could be right.
     clipToFrame(ctx, m, this.frame.style);
-    ctx.imageSmoothingEnabled = this.view.zoom <= 1;
+    ctx.imageSmoothingEnabled = z <= 1;
     this.paintPicture(ctx, img, this.draft);
     if (this.cropRect) {
       ctx.save();
@@ -603,13 +646,13 @@ export class CanvasController {
     // The seam each cut left, in screen space so it stays a hairline at any
     // zoom, and under the selection chrome the same way the frame's is.
     for (const at of seamPositions(this.bands)) {
-      drawSeam(ctx, this.view.panY + at * this.view.zoom, this.view.panX, this.view.panX + sw);
+      drawSeam(ctx, this.view.panY + at * z, this.view.panX, this.view.panX + sw);
     }
     if (this.seamHandlesVisible && this.stitchStrips.length > 0) {
       drawStitchSeamHandles(
         ctx,
         this.seams,
-        (y) => this.view.panY + toComposed(this.bands, y) * this.view.zoom,
+        (y) => this.view.panY + toComposed(this.bands, y) * z,
         this.view.panX,
         this.view.panX + sw,
       );
@@ -654,15 +697,24 @@ export class CanvasController {
   composeFinal(): HTMLCanvasElement {
     const img = this.image;
     if (!img) throw new Error('No image to export');
-    const m = frameMetrics(this.frame, img.naturalWidth, this.composedImageHeight());
+    const m = this.metrics();
     const canvas = document.createElement('canvas');
     canvas.width = m.outerW;
     canvas.height = m.outerH;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas 2D context unavailable');
-    // Origin at the screenshot's top-left, matching annotation coordinates.
-    ctx.translate(m.pad, m.pad);
-    paintFrame(ctx, m, this.frame.background, 1, this.frame.style);
+    // Origin at the screenshot's top-left in composed output space; the
+    // contentScale keeps annotation coordinates in original image pixels.
+    ctx.translate(m.offsetX, m.offsetY);
+    ctx.scale(m.contentScale, m.contentScale);
+    paintFrame(
+      ctx,
+      m,
+      this.frame.background,
+      m.contentScale,
+      this.frame.style,
+      this.frame.chromeMode,
+    );
     ctx.save();
     clipToFrame(ctx, m, this.frame.style);
     this.paintPicture(ctx, img, null);

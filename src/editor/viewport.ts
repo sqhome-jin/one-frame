@@ -37,13 +37,14 @@ export function centerView(
   viewportH: number,
   outerW: number,
   outerH: number,
-  pad: number,
+  padX: number,
   zoom: number,
+  padY = padX,
 ): { zoom: number; panX: number; panY: number } {
   return {
     zoom,
-    panX: (viewportW - outerW * zoom) / 2 + pad * zoom,
-    panY: (viewportH - outerH * zoom) / 2 + pad * zoom,
+    panX: (viewportW - outerW * zoom) / 2 + padX * zoom,
+    panY: (viewportH - outerH * zoom) / 2 + padY * zoom,
   };
 }
 
@@ -53,11 +54,12 @@ export function fitWidthView(
   viewportH: number,
   outerW: number,
   outerH: number,
-  pad: number,
+  padX: number,
+  padY = padX,
 ): { zoom: number; panX: number; panY: number } {
   const zoom = clampZoom(Math.min(Math.max(1, viewportW - FIT_PADDING * 2) / outerW, 1));
-  const view = centerView(viewportW, viewportH, outerW, outerH, pad, zoom);
-  view.panY = Math.max(FIT_PADDING, (viewportH - outerH * zoom) / 2) + pad * zoom;
+  const view = centerView(viewportW, viewportH, outerW, outerH, padX, zoom, padY);
+  view.panY = Math.max(FIT_PADDING, (viewportH - outerH * zoom) / 2) + padY * zoom;
   return view;
 }
 
@@ -68,19 +70,20 @@ export function scrollView(
   viewportH: number,
   outerW: number,
   outerH: number,
-  pad: number,
+  padX: number,
   dx: number,
   dy: number,
+  padY = padX,
 ): { zoom: number; panX: number; panY: number } {
-  const clampPan = (pan: number, viewport: number, outer: number) => {
+  const clampPan = (pan: number, viewport: number, outer: number, offset: number) => {
     const size = outer * view.zoom;
-    const offset = pad * view.zoom;
-    if (size <= viewport - FIT_PADDING * 2) return (viewport - size) / 2 + offset;
-    return Math.max(viewport - size - FIT_PADDING + offset, Math.min(FIT_PADDING + offset, pan));
+    const pad = offset * view.zoom;
+    if (size <= viewport - FIT_PADDING * 2) return (viewport - size) / 2 + pad;
+    return Math.max(viewport - size - FIT_PADDING + pad, Math.min(FIT_PADDING + pad, pan));
   };
   return {
     zoom: view.zoom,
-    panX: clampPan(view.panX - dx, viewportW, outerW),
-    panY: clampPan(view.panY - dy, viewportH, outerH),
+    panX: clampPan(view.panX - dx, viewportW, outerW, padX),
+    panY: clampPan(view.panY - dy, viewportH, outerH, padY),
   };
 }
