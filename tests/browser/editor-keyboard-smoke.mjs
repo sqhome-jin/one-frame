@@ -36,7 +36,11 @@ function assert(condition, message) {
 }
 
 function hexToRGB(hex) {
-  const m = /^#([0-9a-f]{6})$/i.exec(hex.trim());
+  // Built CSS is minified, so custom properties can be either #rrggbb or #rgb.
+  const raw = hex.trim();
+  const short = /^#([0-9a-f]{3})$/i.exec(raw);
+  const expanded = short ? `#${[...short[1]].map((c) => c + c).join('')}` : raw;
+  const m = /^#([0-9a-f]{6})$/i.exec(expanded);
   return m
     ? [
         parseInt(m[1].slice(0, 2), 16),
@@ -127,8 +131,13 @@ function installChromeStub(messages, seed) {
         let url = opts.url;
         if (url.startsWith('blob:')) {
           const blob = await (await fetch(url)).blob();
-          const buf = Buffer.from(await blob.arrayBuffer());
-          url = `data:${blob.type || 'application/octet-stream'};base64,${buf.toString('base64')}`;
+          // This stub runs in the page, where Node's Buffer is unavailable.
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          let binary = '';
+          for (let i = 0; i < bytes.length; i += 0x8000) {
+            binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+          }
+          url = `data:${blob.type || 'application/octet-stream'};base64,${btoa(binary)}`;
         }
         // `url` is kept (not just its length) for task 22's export-purity
         // check, which decodes the exported PNG's real pixels.
@@ -392,6 +401,11 @@ async function testExportButtonWidthFloor(browser, base, messages) {
   );
   await page.$eval(btn, (el) => el.classList.add('btn-fixed-export'));
 
+  // "Exporting…" is set before canvas encoding finishes, so wait until the
+  // stub has actually entered its held download before releasing it.
+  await page.waitForFunction(() => typeof globalThis.__smoke.releaseHold === 'function', {
+    timeout: 5000,
+  });
   await page.evaluate(() => globalThis.__smoke.releaseHold?.());
   await page.waitForFunction(() => !document.querySelector('.modal'), { timeout: 5000 });
   const downloaded = await page.evaluate(() => globalThis.__smoke.downloads.at(-1));
@@ -3446,10 +3460,14 @@ async function testBeautifyLooks(browser, base, messages) {
     JSON.stringify(posterSliders) === JSON.stringify({ Spacing: 70, Corners: 55, Shadow: 80 }),
     `Poster moved all three sliders at once (${JSON.stringify(posterSliders)})`,
   );
-  const swatch = await page.evaluate(() =>
-    document.querySelector('.swatch[aria-label="Coral"]')?.getAttribute('aria-pressed'),
+  // The swatch tray now offers restrained solid tones instead of the old
+  // saturated gradient presets, so the Poster look's Coral gradient is no
+  // longer mirrored by a swatch button — verify it through the look state
+  // and the painted stage below instead.
+  assert(
+    (await looks()).find((l) => l.label === 'Poster')?.pressed === true,
+    'Poster is the selected look',
   );
-  assert(swatch === 'true', `and took the Coral background with it (aria-pressed=${swatch})`);
   assert(await beautifyOn(), 'and turned beautify on, so the click changes something on screen');
   const coralOn = await coral();
   assert(
@@ -3487,7 +3505,7 @@ async function testBeautifyLooks(browser, base, messages) {
   assert(restored.name === null, 'and its accessible name is back to the plain label');
 
   step('task 26: a background picked by hand modifies the look the same way');
-  await page.click('.swatch[aria-label="Mint"]');
+  await page.click('.swatch[aria-label="Sage"]');
   await settle();
   const bgChanged = (await looks()).find((l) => l.label === 'Poster');
   assert(
@@ -5624,8 +5642,13 @@ async function main() {
     await page.$eval(beautifyTrigger, (el) => el.focus());
     await page.keyboard.press('Enter');
     await settle();
+    const maxTabs =
+      (await page.$$eval(
+        '.beautify-popover button, .beautify-popover input',
+        (els) => els.length,
+      )) + 6;
     let tabs = 0;
-    while ((await page.$('.beautify-popover')) !== null && tabs < 20) {
+    while ((await page.$('.beautify-popover')) !== null && tabs < maxTabs) {
       await page.keyboard.press('Tab');
       tabs++;
     }
