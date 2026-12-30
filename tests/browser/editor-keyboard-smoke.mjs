@@ -3460,10 +3460,14 @@ async function testBeautifyLooks(browser, base, messages) {
     JSON.stringify(posterSliders) === JSON.stringify({ Spacing: 70, Corners: 55, Shadow: 80 }),
     `Poster moved all three sliders at once (${JSON.stringify(posterSliders)})`,
   );
-  const swatch = await page.evaluate(() =>
-    document.querySelector('.swatch[aria-label="Coral"]')?.getAttribute('aria-pressed'),
+  // The swatch tray now offers restrained solid tones instead of the old
+  // saturated gradient presets, so the Poster look's Coral gradient is no
+  // longer mirrored by a swatch button — verify it through the look state
+  // and the painted stage below instead.
+  assert(
+    (await looks()).find((l) => l.label === 'Poster')?.pressed === true,
+    'Poster is the selected look',
   );
-  assert(swatch === 'true', `and took the Coral background with it (aria-pressed=${swatch})`);
   assert(await beautifyOn(), 'and turned beautify on, so the click changes something on screen');
   const coralOn = await coral();
   assert(
