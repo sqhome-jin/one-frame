@@ -2221,6 +2221,38 @@
     "message": "Beautify：内边距、圆角、阴影、背景",
     "description": "Editor: tooltip for the Beautify menu trigger."
   },
+  "editorFrameStyle": {
+    "message": "样式",
+    "description": "Editor beautify menu: frame style field group label."
+  },
+  "editorFrameStyleBorder": {
+    "message": "边框",
+    "description": "Editor beautify menu: plain padding border style."
+  },
+  "editorFrameStyleBrowser": {
+    "message": "浏览器窗口",
+    "description": "Editor beautify menu: macOS-style browser window shell style."
+  },
+  "editorFrameWidth": {
+    "message": "宽度",
+    "description": "Editor beautify menu: frame width field group label (with resolved pixel value)."
+  },
+  "editorFrameWidthNone": {
+    "message": "无",
+    "description": "Editor beautify menu: zero frame width choice."
+  },
+  "editorFrameWidthSlim": {
+    "message": "窄",
+    "description": "Editor beautify menu: slim frame width choice."
+  },
+  "editorFrameWidthRegular": {
+    "message": "标准",
+    "description": "Editor beautify menu: regular frame width choice."
+  },
+  "editorFrameWidthWide": {
+    "message": "宽",
+    "description": "Editor beautify menu: wide frame width choice."
+  },
   "editorLook": {
     "message": "样式",
     "description": "Editor beautify menu: the Look field group label."
@@ -2250,6 +2282,42 @@
   "editorBackground": {
     "message": "背景",
     "description": "Editor beautify menu: the Background field group label."
+  },
+  "editorTonePorcelain": {
+    "message": "瓷白",
+    "description": "Editor beautify menu: accessible label for the 瓷白 background tone swatch."
+  },
+  "editorToneLinen": {
+    "message": "亚麻",
+    "description": "Editor beautify menu: accessible label for the 亚麻 background tone swatch."
+  },
+  "editorToneMist": {
+    "message": "薄雾",
+    "description": "Editor beautify menu: accessible label for the 薄雾 background tone swatch."
+  },
+  "editorToneSage": {
+    "message": "鼠尾草",
+    "description": "Editor beautify menu: accessible label for the 鼠尾草 background tone swatch."
+  },
+  "editorToneStone": {
+    "message": "石灰",
+    "description": "Editor beautify menu: accessible label for the 石灰 background tone swatch."
+  },
+  "editorToneGraphite": {
+    "message": "石墨",
+    "description": "Editor beautify menu: accessible label for the 石墨 background tone swatch."
+  },
+  "editorToneSlate": {
+    "message": "石板",
+    "description": "Editor beautify menu: accessible label for the 石板 background tone swatch."
+  },
+  "editorToneEspresso": {
+    "message": "深咖",
+    "description": "Editor beautify menu: accessible label for the 深咖 background tone swatch."
+  },
+  "editorToneMidnight": {
+    "message": "午夜",
+    "description": "Editor beautify menu: accessible label for the 午夜 background tone swatch."
   },
   "editorTransparent": {
     "message": "透明",

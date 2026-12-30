@@ -2747,6 +2747,14 @@ export function useEditor() {
     pinRepaint.trigger();
   }, [annotations, frame, bands, imageSize, pinRepaint]);
 
+  // While a text annotation is being edited, its live <textarea> is the only
+  // surface that should draw it; the canvas would otherwise paint a second
+  // copy underneath and the two would overlap as the user types. Export and
+  // pinned windows use composeFinal(), which ignores this preview-only flag.
+  useEffect(() => {
+    controllerRef.current?.setHiddenAnnotation(textEdit?.id ?? null);
+  }, [textEdit]);
+
   const exportPdf = useCallback(async (opts: PdfOptions, filenameBase: string) => {
     const c = controllerRef.current;
     if (!c || !c.image) return;

@@ -124,6 +124,20 @@
   --frame-sand-to: #dd8a5b;
   --frame-sky-from: #8fc4ff;
   --frame-sky-to: #3f7ae0;
+
+  /* Curated frame grounds: low-chroma, neutral-leaning tones that sit quietly
+     behind both near-black and near-white captures. Light grounds give a dark
+     page an airy edge; dark grounds give a light page a soft, deliberate
+     frame without the punch of a saturated gradient. */
+  --frame-tone-porcelain: #f5f4f1;
+  --frame-tone-linen: #ebe7df;
+  --frame-tone-mist: #e8edf0;
+  --frame-tone-sage: #e7ebe5;
+  --frame-tone-stone: #d9d8d4;
+  --frame-tone-graphite: #2b2e33;
+  --frame-tone-slate: #29323c;
+  --frame-tone-espresso: #2c2724;
+  --frame-tone-midnight: #1b1d22;
 }
 
 /* @tokens light */

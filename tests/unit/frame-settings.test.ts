@@ -45,6 +45,7 @@ describe('frame settings round-trip', () => {
   it('survives a round-trip through settings', () => {
     const frame = {
       enabled: true,
+      style: 'browser' as const,
       padding: 55,
       radius: 10,
       shadow: 0,
@@ -86,6 +87,7 @@ describe('looks through settings', () => {
       'beautifyPadding',
       'beautifyRadius',
       'beautifyShadow',
+      'beautifyStyle',
     ]);
     expect(stored.beautifyLook).toBe('poster');
   });

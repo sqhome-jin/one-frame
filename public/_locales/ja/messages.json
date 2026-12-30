@@ -2221,6 +2221,38 @@
     "message": "Beautify：余白、角丸、影、背景",
     "description": "Editor: tooltip for the Beautify menu trigger."
   },
+  "editorFrameStyle": {
+    "message": "スタイル",
+    "description": "Editor beautify menu: frame style field group label."
+  },
+  "editorFrameStyleBorder": {
+    "message": "枠線",
+    "description": "Editor beautify menu: plain padding border style."
+  },
+  "editorFrameStyleBrowser": {
+    "message": "ブラウザー",
+    "description": "Editor beautify menu: macOS-style browser window shell style."
+  },
+  "editorFrameWidth": {
+    "message": "幅",
+    "description": "Editor beautify menu: frame width field group label (with resolved pixel value)."
+  },
+  "editorFrameWidthNone": {
+    "message": "なし",
+    "description": "Editor beautify menu: zero frame width choice."
+  },
+  "editorFrameWidthSlim": {
+    "message": "スリム",
+    "description": "Editor beautify menu: slim frame width choice."
+  },
+  "editorFrameWidthRegular": {
+    "message": "標準",
+    "description": "Editor beautify menu: regular frame width choice."
+  },
+  "editorFrameWidthWide": {
+    "message": "ワイド",
+    "description": "Editor beautify menu: wide frame width choice."
+  },
   "editorLook": {
     "message": "スタイル",
     "description": "Editor beautify menu: the Look field group label."
@@ -2250,6 +2282,42 @@
   "editorBackground": {
     "message": "背景",
     "description": "Editor beautify menu: the Background field group label."
+  },
+  "editorTonePorcelain": {
+    "message": "ポーセリン",
+    "description": "Editor beautify menu: accessible label for the ポーセリン background tone swatch."
+  },
+  "editorToneLinen": {
+    "message": "リネン",
+    "description": "Editor beautify menu: accessible label for the リネン background tone swatch."
+  },
+  "editorToneMist": {
+    "message": "ミスト",
+    "description": "Editor beautify menu: accessible label for the ミスト background tone swatch."
+  },
+  "editorToneSage": {
+    "message": "セージ",
+    "description": "Editor beautify menu: accessible label for the セージ background tone swatch."
+  },
+  "editorToneStone": {
+    "message": "ストーン",
+    "description": "Editor beautify menu: accessible label for the ストーン background tone swatch."
+  },
+  "editorToneGraphite": {
+    "message": "グラファイト",
+    "description": "Editor beautify menu: accessible label for the グラファイト background tone swatch."
+  },
+  "editorToneSlate": {
+    "message": "スレート",
+    "description": "Editor beautify menu: accessible label for the スレート background tone swatch."
+  },
+  "editorToneEspresso": {
+    "message": "エスプレッソ",
+    "description": "Editor beautify menu: accessible label for the エスプレッソ background tone swatch."
+  },
+  "editorToneMidnight": {
+    "message": "ミッドナイト",
+    "description": "Editor beautify menu: accessible label for the ミッドナイト background tone swatch."
   },
   "editorTransparent": {
     "message": "透明",

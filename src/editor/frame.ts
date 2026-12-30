@@ -19,8 +19,12 @@ import { t } from './i18n';
 
 export type { FrameBackground, LookId, PresetId };
 
+/** How the frame is dressed: a plain padding border, or a browser window shell. */
+export type FrameStyle = 'border' | 'browser';
+
 export interface FrameOptions {
   enabled: boolean;
+  style: FrameStyle;
   /** 0..100, resolved against the shorter image side. */
   padding: number;
   radius: number;
@@ -30,11 +34,57 @@ export interface FrameOptions {
   look: LookId | null;
 }
 
+export interface FrameWidth {
+  id: 'none' | 'slim' | 'regular' | 'wide';
+  label: string;
+  /** The padding slider value this width selects. */
+  padding: number;
+}
+
+/** Quick width choices above the fine-grained Spacing slider. */
+export const FRAME_WIDTHS: FrameWidth[] = [
+  { id: 'none', label: t('editorFrameWidthNone'), padding: 0 },
+  { id: 'slim', label: t('editorFrameWidthSlim'), padding: 16 },
+  { id: 'regular', label: t('editorFrameWidthRegular'), padding: 40 },
+  { id: 'wide', label: t('editorFrameWidthWide'), padding: 75 },
+];
+
+export interface FrameTone {
+  id: string;
+  label: string;
+  color: string;
+  /** Whether the tone is a dark ground (used to tint the browser chrome). */
+  dark: boolean;
+}
+
+/**
+ * Low-chroma grounds chosen to sit quietly behind both near-black and
+ * near-white captures, unlike the saturated gradient presets.
+ */
+export const FRAME_TONES: FrameTone[] = [
+  {
+    id: 'porcelain',
+    label: t('editorTonePorcelain'),
+    color: tokens.frameTonePorcelain,
+    dark: false,
+  },
+  { id: 'linen', label: t('editorToneLinen'), color: tokens.frameToneLinen, dark: false },
+  { id: 'mist', label: t('editorToneMist'), color: tokens.frameToneMist, dark: false },
+  { id: 'sage', label: t('editorToneSage'), color: tokens.frameToneSage, dark: false },
+  { id: 'stone', label: t('editorToneStone'), color: tokens.frameToneStone, dark: false },
+  { id: 'graphite', label: t('editorToneGraphite'), color: tokens.frameToneGraphite, dark: true },
+  { id: 'slate', label: t('editorToneSlate'), color: tokens.frameToneSlate, dark: true },
+  { id: 'espresso', label: t('editorToneEspresso'), color: tokens.frameToneEspresso, dark: true },
+  { id: 'midnight', label: t('editorToneMidnight'), color: tokens.frameToneMidnight, dark: true },
+];
+
 /** The four values a look sets — everything about the frame except whether it is on. */
 type FrameValues = Pick<FrameOptions, 'padding' | 'radius' | 'shadow' | 'background'>;
 
 export interface FrameMetrics {
   pad: number;
+  /** Height of the browser window chrome inside the top padding (0 for border). */
+  chromeH: number;
   radius: number;
   shadowBlur: number;
   shadowOffsetY: number;
@@ -191,6 +241,7 @@ const SHADOW_ALPHA_MAX = 0.38;
 
 export const DEFAULT_FRAME: FrameOptions = {
   enabled: false,
+  style: 'border',
   padding: 40,
   radius: 30,
   shadow: 45,
@@ -266,10 +317,21 @@ function unit(v: number): number {
   return Math.max(0, Math.min(100, v)) / 100;
 }
 
+/** Minimum top bar height for the browser shell, so traffic lights stay legible. */
+const BROWSER_MIN_PAD = 24;
+
 export function frameMetrics(opts: FrameOptions, imgW: number, imgH: number): FrameMetrics {
   const base = { imgW, imgH, outerW: imgW, outerH: imgH };
   if (!opts.enabled) {
-    return { pad: 0, radius: 0, shadowBlur: 0, shadowOffsetY: 0, shadowAlpha: 0, ...base };
+    return {
+      pad: 0,
+      chromeH: 0,
+      radius: 0,
+      shadowBlur: 0,
+      shadowOffsetY: 0,
+      shadowAlpha: 0,
+      ...base,
+    };
   }
   const short = Math.max(1, Math.min(imgW, imgH));
   // Padding can't push either outer side past the canvas cap — beautify alone
@@ -282,7 +344,13 @@ export function frameMetrics(opts: FrameOptions, imgW: number, imgH: number): Fr
       Math.floor((MAX_CANVAS_HEIGHT_PX - imgH) / 2),
     ),
   );
-  const pad = Math.min(Math.round(unit(opts.padding) * PAD_FRACTION * short), maxPad);
+  let pad = Math.min(Math.round(unit(opts.padding) * PAD_FRACTION * short), maxPad);
+  // A browser shell needs room for its toolbar even at the narrowest width;
+  // at the canvas cap maxPad is 0 and both pad and chromeH stay 0.
+  if (opts.style === 'browser' && maxPad > 0) {
+    pad = Math.min(maxPad, Math.max(pad, Math.min(BROWSER_MIN_PAD, maxPad)));
+  }
+  const chromeH = opts.style === 'browser' ? pad : 0;
   // roundRect scales oversized radii itself, so no cap is needed here.
   const radius = Math.round(unit(opts.radius) * RADIUS_FRACTION * short);
   const shadowBlur = Math.round(unit(opts.shadow) * SHADOW_BLUR_FRACTION * short);
@@ -292,6 +360,7 @@ export function frameMetrics(opts: FrameOptions, imgW: number, imgH: number): Fr
       : SHADOW_ALPHA_MIN + unit(opts.shadow) * (SHADOW_ALPHA_MAX - SHADOW_ALPHA_MIN);
   return {
     pad,
+    chromeH,
     radius,
     shadowBlur,
     shadowOffsetY: Math.round(shadowBlur * SHADOW_OFFSET_RATIO),
@@ -320,6 +389,7 @@ export function paintFrame(
   m: FrameMetrics,
   bg: FrameBackground,
   scale: number,
+  style: FrameStyle = 'border',
 ): void {
   if (m.pad === 0 && m.radius === 0 && m.shadowAlpha === 0) return;
 
@@ -329,8 +399,25 @@ export function paintFrame(
       bg.kind === 'solid'
         ? bg.color
         : presetGradient(ctx, bg.id, -m.pad, -m.pad, m.outerW, m.outerH);
-    ctx.fillRect(-m.pad, -m.pad, m.outerW, m.outerH);
+    if (style === 'browser' && m.chromeH > 0) {
+      const outerRadius = Math.min(
+        Math.round(m.pad * 0.45 + m.radius * 0.35),
+        m.outerW / 2,
+        m.outerH / 2,
+      );
+      ctx.beginPath();
+      // Only the top corners of the enclosing window are round; the bottom
+      // follows the picture's own rounded corners below.
+      ctx.roundRect(-m.pad, -m.pad, m.outerW, m.outerH, [outerRadius, outerRadius, 0, 0]);
+      ctx.fill();
+    } else {
+      ctx.fillRect(-m.pad, -m.pad, m.outerW, m.outerH);
+    }
     ctx.restore();
+  }
+
+  if (style === 'browser' && m.chromeH > 0) {
+    paintBrowserChrome(ctx, m, bg);
   }
 
   if (m.shadowAlpha > 0) {
@@ -342,10 +429,77 @@ export function paintFrame(
     ctx.fillStyle = tokens.canvasPaper;
     const plate = shadowPlateRect(m.imgW, m.imgH);
     ctx.beginPath();
-    ctx.roundRect(plate.x, plate.y, plate.w, plate.h, m.radius);
+    ctx.roundRect(
+      plate.x,
+      plate.y,
+      plate.w,
+      plate.h,
+      style === 'browser' ? [0, 0, m.radius, m.radius] : m.radius,
+    );
     ctx.fill();
     ctx.restore();
   }
+}
+
+function backgroundLuminance(bg: FrameBackground): number {
+  const hex =
+    bg.kind === 'solid' ? bg.color : bg.kind === 'preset' ? PRESET_BY_ID[bg.id]?.from : undefined;
+  if (!hex) return 0.2;
+  const n = Number.parseInt(hex.replace('#', ''), 16);
+  if (!Number.isFinite(n)) return 0.2;
+  const channel = (v: number) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return (
+    0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255)
+  );
+}
+
+/** A restrained macOS-style window toolbar above the screenshot. */
+function paintBrowserChrome(
+  ctx: CanvasRenderingContext2D,
+  m: FrameMetrics,
+  bg: FrameBackground,
+): void {
+  const dark = backgroundLuminance(bg) < 0.35;
+  const x = -m.pad;
+  const y = -m.pad;
+  const h = m.chromeH;
+  const w = m.outerW;
+  const ink = dark ? '255, 255, 255' : '29, 29, 31';
+
+  ctx.save();
+  // A faint bar tint separates the chrome from the ground without a hard edge.
+  ctx.fillStyle = `rgba(${ink}, ${dark ? 0.07 : 0.05})`;
+  ctx.fillRect(x, y, w, h);
+
+  // Traffic lights, scaled to the available top bar height.
+  const r = Math.max(2.5, Math.min(6, h * 0.15));
+  const gap = Math.max(2, r * 0.8);
+  const cy = y + h / 2;
+  const colors = ['#ff5f57', '#febc2e', '#28c840'];
+  for (let i = 0; i < colors.length; i++) {
+    ctx.beginPath();
+    ctx.arc(x + r + gap + i * (r * 2 + gap), cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = colors[i];
+    ctx.fill();
+  }
+
+  // Address pill: a quiet, abstract stand-in for the URL bar, no text.
+  const pillW = Math.min(w * 0.46, Math.max(40, w * 0.4));
+  const pillH = Math.max(6, h * 0.46);
+  const pillX = x + (w - pillW) / 2;
+  const pillY = y + (h - pillH) / 2;
+  ctx.beginPath();
+  ctx.roundRect(pillX, pillY, pillW, pillH, pillH / 2);
+  ctx.fillStyle = `rgba(${ink}, ${dark ? 0.1 : 0.07})`;
+  ctx.fill();
+
+  // Hairline divider between the chrome and the screenshot.
+  ctx.fillStyle = `rgba(${ink}, ${dark ? 0.16 : 0.12})`;
+  ctx.fillRect(x, 0, w, 1);
+  ctx.restore();
 }
 
 /**
@@ -363,9 +517,19 @@ export function shadowPlateRect(
 }
 
 /** Clip to the screenshot's rounded rect. Callers draw the image inside it. */
-export function clipToFrame(ctx: CanvasRenderingContext2D, m: FrameMetrics): void {
+export function clipToFrame(
+  ctx: CanvasRenderingContext2D,
+  m: FrameMetrics,
+  style: FrameStyle = 'border',
+): void {
   ctx.beginPath();
-  ctx.roundRect(0, 0, m.imgW, m.imgH, m.radius);
+  ctx.roundRect(
+    0,
+    0,
+    m.imgW,
+    m.imgH,
+    style === 'browser' && m.chromeH > 0 ? [0, 0, m.radius, m.radius] : m.radius,
+  );
   ctx.clip();
 }
 
@@ -419,6 +583,13 @@ function slider(value: unknown, fallback: number): number {
  * values are. An untouched install lands on Clean that way; one whose sliders
  * were moved by hand lands on no look, which is the truth about it.
  */
+const STYLE_IDS = new Set<string>(['border', 'browser']);
+
+/** Coerce a stored frame style; anything unknown reads as the plain border. */
+export function normalizeStyle(value: unknown): FrameStyle {
+  return typeof value === 'string' && STYLE_IDS.has(value) ? (value as FrameStyle) : 'border';
+}
+
 export function frameFromSettings(s: Settings): FrameOptions {
   const values: FrameValues = {
     padding: slider(s.beautifyPadding, DEFAULT_FRAME.padding),
@@ -428,6 +599,7 @@ export function frameFromSettings(s: Settings): FrameOptions {
   };
   return {
     enabled: s.beautifyEnabled === true,
+    style: normalizeStyle(s.beautifyStyle),
     ...values,
     look: normalizeLook(s.beautifyLook) ?? matchLook(values),
   };
@@ -438,6 +610,7 @@ export function frameToSettings(
 ): Pick<
   Settings,
   | 'beautifyEnabled'
+  | 'beautifyStyle'
   | 'beautifyPadding'
   | 'beautifyRadius'
   | 'beautifyShadow'
@@ -446,6 +619,7 @@ export function frameToSettings(
 > {
   return {
     beautifyEnabled: f.enabled,
+    beautifyStyle: f.style,
     beautifyPadding: f.padding,
     beautifyRadius: f.radius,
     beautifyShadow: f.shadow,

@@ -2221,6 +2221,38 @@
     "message": "Beautify: 여백, 모서리, 그림자, 배경",
     "description": "Editor: tooltip for the Beautify menu trigger."
   },
+  "editorFrameStyle": {
+    "message": "스타일",
+    "description": "Editor beautify menu: frame style field group label."
+  },
+  "editorFrameStyleBorder": {
+    "message": "테두리",
+    "description": "Editor beautify menu: plain padding border style."
+  },
+  "editorFrameStyleBrowser": {
+    "message": "브라우저",
+    "description": "Editor beautify menu: macOS-style browser window shell style."
+  },
+  "editorFrameWidth": {
+    "message": "너비",
+    "description": "Editor beautify menu: frame width field group label (with resolved pixel value)."
+  },
+  "editorFrameWidthNone": {
+    "message": "없음",
+    "description": "Editor beautify menu: zero frame width choice."
+  },
+  "editorFrameWidthSlim": {
+    "message": "슬림",
+    "description": "Editor beautify menu: slim frame width choice."
+  },
+  "editorFrameWidthRegular": {
+    "message": "보통",
+    "description": "Editor beautify menu: regular frame width choice."
+  },
+  "editorFrameWidthWide": {
+    "message": "넓게",
+    "description": "Editor beautify menu: wide frame width choice."
+  },
   "editorLook": {
     "message": "스타일",
     "description": "Editor beautify menu: the Look field group label."
@@ -2250,6 +2282,42 @@
   "editorBackground": {
     "message": "배경",
     "description": "Editor beautify menu: the Background field group label."
+  },
+  "editorTonePorcelain": {
+    "message": "포셀린",
+    "description": "Editor beautify menu: accessible label for the 포셀린 background tone swatch."
+  },
+  "editorToneLinen": {
+    "message": "리넨",
+    "description": "Editor beautify menu: accessible label for the 리넨 background tone swatch."
+  },
+  "editorToneMist": {
+    "message": "미스트",
+    "description": "Editor beautify menu: accessible label for the 미스트 background tone swatch."
+  },
+  "editorToneSage": {
+    "message": "세이지",
+    "description": "Editor beautify menu: accessible label for the 세이지 background tone swatch."
+  },
+  "editorToneStone": {
+    "message": "스톤",
+    "description": "Editor beautify menu: accessible label for the 스톤 background tone swatch."
+  },
+  "editorToneGraphite": {
+    "message": "흑연",
+    "description": "Editor beautify menu: accessible label for the 흑연 background tone swatch."
+  },
+  "editorToneSlate": {
+    "message": "슬레이트",
+    "description": "Editor beautify menu: accessible label for the 슬레이트 background tone swatch."
+  },
+  "editorToneEspresso": {
+    "message": "에스프레소",
+    "description": "Editor beautify menu: accessible label for the 에스프레소 background tone swatch."
+  },
+  "editorToneMidnight": {
+    "message": "미드나이트",
+    "description": "Editor beautify menu: accessible label for the 미드나이트 background tone swatch."
   },
   "editorTransparent": {
     "message": "투명",

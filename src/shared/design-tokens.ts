@@ -66,6 +66,15 @@ export const tokens = {
   frameSandTo: '#dd8a5b',
   frameSkyFrom: '#8fc4ff',
   frameSkyTo: '#3f7ae0',
+  frameTonePorcelain: '#f5f4f1',
+  frameToneLinen: '#ebe7df',
+  frameToneMist: '#e8edf0',
+  frameToneSage: '#e7ebe5',
+  frameToneStone: '#d9d8d4',
+  frameToneGraphite: '#2b2e33',
+  frameToneSlate: '#29323c',
+  frameToneEspresso: '#2c2724',
+  frameToneMidnight: '#1b1d22',
 } as const;
 
 /** Tokens that change with the theme (the `@tokens light`/`dark` blocks). */

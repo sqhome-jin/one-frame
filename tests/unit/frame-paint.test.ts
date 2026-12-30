@@ -22,7 +22,8 @@ class FakeCtx {
   shadowBlur = 0;
   shadowOffsetY = 0;
   fillRects: FillRectCall[] = [];
-  roundRects: { x: number; y: number; w: number; h: number; r: number }[] = [];
+  roundRects: { x: number; y: number; w: number; h: number; r: number | number[] }[] = [];
+  arcs: { x: number; y: number; r: number }[] = [];
   shadowBlurAtFill: number[] = [];
   gradients: { coords: number[]; stops: string[] }[] = [];
   fills = 0;
@@ -30,10 +31,13 @@ class FakeCtx {
   save(): void {}
   restore(): void {}
   beginPath(): void {}
+  arc(x: number, y: number, r: number): void {
+    this.arcs.push({ x, y, r });
+  }
   fillRect(x: number, y: number, w: number, h: number): void {
     this.fillRects.push({ x, y, w, h, style: this.fillStyle });
   }
-  roundRect(x: number, y: number, w: number, h: number, r: number): void {
+  roundRect(x: number, y: number, w: number, h: number, r: number | number[]): void {
     this.roundRects.push({ x, y, w, h, r });
   }
   fill(): void {
@@ -51,7 +55,7 @@ const paint = (opts: Partial<FrameOptions>, scale = 1, w = 1000, h = 800) => {
   const frame: FrameOptions = { ...DEFAULT_FRAME, enabled: true, ...opts };
   const ctx = new FakeCtx();
   const m = frameMetrics(frame, w, h);
-  paintFrame(ctx as unknown as CanvasRenderingContext2D, m, frame.background, scale);
+  paintFrame(ctx as unknown as CanvasRenderingContext2D, m, frame.background, scale, frame.style);
   return { ctx, m };
 };
 
@@ -106,5 +110,29 @@ describe('paintFrame', () => {
   it('skips the shadow plate at shadow strength zero', () => {
     const { ctx } = paint({ shadow: 0, padding: 40 });
     expect(ctx.fills).toBe(0);
+  });
+});
+
+describe('paintFrame browser shell', () => {
+  it('draws a rounded outer window, traffic lights and an address pill inside the top padding', () => {
+    const { ctx, m } = paint({ style: 'browser', padding: 40, radius: 30 });
+    expect(m.chromeH).toBe(m.pad);
+    expect(ctx.roundRects[0]).toEqual({
+      x: -m.pad,
+      y: -m.pad,
+      w: m.outerW,
+      h: m.outerH,
+      r: [expect.any(Number), expect.any(Number), 0, 0],
+    });
+    expect(ctx.arcs).toHaveLength(3);
+    // Outer window + traffic lights (3) + address pill = 5 fills, plus the shadow plate.
+    expect(ctx.fills).toBe(6);
+    expect(ctx.roundRects.at(-1)?.r).toEqual([0, 0, m.radius, m.radius]);
+  });
+
+  it('keeps chrome height zero for the plain border style', () => {
+    expect(
+      frameMetrics({ ...DEFAULT_FRAME, enabled: true, style: 'border' }, 1000, 800).chromeH,
+    ).toBe(0);
   });
 });

@@ -223,6 +223,11 @@ body {
 
 /* ---- Top bar (unified titlebar + toolbar) ---- */
 .topbar {
+  position: relative;
+  /* backdrop-filter creates a stacking context; without an explicit z-index
+     the topbar paints in DOM order *before* .expressbar/.stylebar/.workspace,
+     so its Zoom and Beautify popovers get covered by the content below. */
+  z-index: 30;
   display: flex;
   align-items: center;
   /* Wraps rather than clipping: the brand, undo/redo and the beautify/zoom/
@@ -354,6 +359,8 @@ body {
   display: flex;
   flex-direction: column;
   min-width: 190px;
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
   padding: 4px;
   border: var(--hairline);
   border-radius: var(--r-md);
@@ -660,6 +667,8 @@ body {
   display: flex;
   flex-direction: column;
   min-width: 190px;
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
   padding: 4px;
   border: var(--hairline);
   border-radius: var(--r-md);
@@ -1522,7 +1531,9 @@ body {
   right: 0;
   z-index: 20;
   display: flex;
-  width: 248px;
+  width: 280px;
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
   flex-direction: column;
   gap: 12px;
   padding: var(--s-3);
@@ -1562,6 +1573,16 @@ body {
 .looks {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-1);
+}
+.frame-styles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-1);
+}
+.frame-widths {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--s-1);
 }
 .look-btn {

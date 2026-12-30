@@ -1664,7 +1664,9 @@ function TextOverlay({ ed }: { ed: ReturnType<typeof useEditor> }) {
         left: `${pos.x}px`,
         top: `${pos.y}px`,
         fontSize: `${pos.fontSize}px`,
+        fontWeight: 600,
         lineHeight: 1.25,
+        color: ann.color,
         width: `${Math.max(60, pos.width + 12)}px`,
         height: `${Math.max(pos.fontSize * 1.4, pos.height + 4)}px`,
       }}

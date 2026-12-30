@@ -2221,6 +2221,38 @@
     "message": "Beautify : marges, coins, ombre, fond",
     "description": "Editor: tooltip for the Beautify menu trigger."
   },
+  "editorFrameStyle": {
+    "message": "Style",
+    "description": "Editor beautify menu: frame style field group label."
+  },
+  "editorFrameStyleBorder": {
+    "message": "Bordure",
+    "description": "Editor beautify menu: plain padding border style."
+  },
+  "editorFrameStyleBrowser": {
+    "message": "Navigateur",
+    "description": "Editor beautify menu: macOS-style browser window shell style."
+  },
+  "editorFrameWidth": {
+    "message": "Largeur",
+    "description": "Editor beautify menu: frame width field group label (with resolved pixel value)."
+  },
+  "editorFrameWidthNone": {
+    "message": "Aucune",
+    "description": "Editor beautify menu: zero frame width choice."
+  },
+  "editorFrameWidthSlim": {
+    "message": "Fine",
+    "description": "Editor beautify menu: slim frame width choice."
+  },
+  "editorFrameWidthRegular": {
+    "message": "Standard",
+    "description": "Editor beautify menu: regular frame width choice."
+  },
+  "editorFrameWidthWide": {
+    "message": "Large",
+    "description": "Editor beautify menu: wide frame width choice."
+  },
   "editorLook": {
     "message": "Apparence",
     "description": "Editor beautify menu: the Look field group label."
@@ -2250,6 +2282,42 @@
   "editorBackground": {
     "message": "Fond",
     "description": "Editor beautify menu: the Background field group label."
+  },
+  "editorTonePorcelain": {
+    "message": "Porcelaine",
+    "description": "Editor beautify menu: accessible label for the Porcelaine background tone swatch."
+  },
+  "editorToneLinen": {
+    "message": "Lin",
+    "description": "Editor beautify menu: accessible label for the Lin background tone swatch."
+  },
+  "editorToneMist": {
+    "message": "Brume",
+    "description": "Editor beautify menu: accessible label for the Brume background tone swatch."
+  },
+  "editorToneSage": {
+    "message": "Sauge",
+    "description": "Editor beautify menu: accessible label for the Sauge background tone swatch."
+  },
+  "editorToneStone": {
+    "message": "Pierre",
+    "description": "Editor beautify menu: accessible label for the Pierre background tone swatch."
+  },
+  "editorToneGraphite": {
+    "message": "Graphite",
+    "description": "Editor beautify menu: accessible label for the Graphite background tone swatch."
+  },
+  "editorToneSlate": {
+    "message": "Ardoise",
+    "description": "Editor beautify menu: accessible label for the Ardoise background tone swatch."
+  },
+  "editorToneEspresso": {
+    "message": "Expresso",
+    "description": "Editor beautify menu: accessible label for the Expresso background tone swatch."
+  },
+  "editorToneMidnight": {
+    "message": "Minuit",
+    "description": "Editor beautify menu: accessible label for the Minuit background tone swatch."
   },
   "editorTransparent": {
     "message": "Transparent",

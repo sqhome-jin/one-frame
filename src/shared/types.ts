@@ -240,6 +240,7 @@ export interface Settings {
   keepCaptureHistory: boolean;
   /** Beautify frame (editor). Sliders are 0..100; see src/editor/frame.ts. */
   beautifyEnabled: boolean;
+  beautifyStyle: 'border' | 'browser';
   beautifyPadding: number;
   beautifyRadius: number;
   beautifyShadow: number;
@@ -273,6 +274,7 @@ export const DEFAULT_SETTINGS: Settings = {
   expressMode: true,
   keepCaptureHistory: true,
   beautifyEnabled: false,
+  beautifyStyle: 'border',
   beautifyPadding: 40,
   beautifyRadius: 30,
   beautifyShadow: 45,

@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   applyLook,
-  BACKGROUND_PRESETS,
   FRAME_LOOKS,
+  FRAME_TONES,
+  FRAME_WIDTHS,
   frameMetrics,
   lookIsModified,
   type FrameBackground,
   type FrameOptions,
+  type FrameStyle,
 } from './frame';
 import { tokens } from '../shared/design-tokens';
 import { getFocusable } from './focus';
@@ -129,6 +131,10 @@ export function BeautifyMenu(props: BeautifyMenuProps) {
     props.onChange({ background, enabled: true });
   }
 
+  function pickStyle(style: FrameStyle) {
+    props.onChange({ style, enabled: true });
+  }
+
   return (
     <div class="beautify-menu" ref={wrapRef}>
       <button
@@ -169,6 +175,45 @@ export function BeautifyMenu(props: BeautifyMenuProps) {
             />
             <span>{t('editorBeautify')}</span>
           </label>
+
+          <div class="beautify-group">
+            <span class="stylebar-label">{t('editorFrameStyle')}</span>
+            <div class="frame-styles looks">
+              <button
+                class="look-btn"
+                aria-pressed={f.style === 'border'}
+                onClick={() => pickStyle('border')}
+              >
+                {t('editorFrameStyleBorder')}
+              </button>
+              <button
+                class="look-btn"
+                aria-pressed={f.style === 'browser'}
+                onClick={() => pickStyle('browser')}
+              >
+                {t('editorFrameStyleBrowser')}
+              </button>
+            </div>
+          </div>
+
+          <div class="beautify-group">
+            <span class="stylebar-label">
+              {t('editorFrameWidth')}
+              {px(m?.pad)}
+            </span>
+            <div class="frame-widths looks">
+              {FRAME_WIDTHS.map((w) => (
+                <button
+                  key={w.id}
+                  class="look-btn"
+                  aria-pressed={f.padding === w.padding}
+                  onClick={() => props.onChange({ padding: w.padding, enabled: true })}
+                >
+                  {w.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
           <div class="beautify-group">
             <span class="stylebar-label">{t('editorLook')}</span>
@@ -263,14 +308,17 @@ export function BeautifyMenu(props: BeautifyMenuProps) {
           <div class="beautify-group">
             <span class="stylebar-label">{t('editorBackground')}</span>
             <div class="swatches">
-              {BACKGROUND_PRESETS.map((p) => (
+              {FRAME_TONES.map((tone) => (
                 <button
-                  key={p.id}
+                  key={tone.id}
                   class="swatch"
-                  style={{ background: `linear-gradient(135deg, ${p.from}, ${p.to})` }}
-                  aria-label={p.label}
-                  aria-pressed={f.background.kind === 'preset' && f.background.id === p.id}
-                  onClick={() => pickBackground({ kind: 'preset', id: p.id })}
+                  data-light={tone.dark ? undefined : '1'}
+                  style={{ background: tone.color }}
+                  aria-label={tone.label}
+                  aria-pressed={
+                    f.background.kind === 'solid' && f.background.color.toLowerCase() === tone.color
+                  }
+                  onClick={() => pickBackground({ kind: 'solid', color: tone.color })}
                 />
               ))}
               <button

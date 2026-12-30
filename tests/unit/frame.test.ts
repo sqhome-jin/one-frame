@@ -8,6 +8,9 @@ import {
   matchLook,
   normalizeBackground,
   normalizeLook,
+  normalizeStyle,
+  FRAME_TONES,
+  FRAME_WIDTHS,
   shadowPlateRect,
   type FrameOptions,
   type LookId,
@@ -96,6 +99,41 @@ describe('frameMetrics', () => {
     // Same case the existing "grows the outer box" test covers — the cap must
     // not interfere with ordinary sizes.
     expect(frameMetrics(on({ padding: 40 }), 1000, 700).pad).toBe(34);
+  });
+
+  it('guarantees room for the browser toolbar and keeps the outer size uniform', () => {
+    const m = frameMetrics(on({ style: 'browser', padding: 0 }), 1000, 700);
+    expect(m.chromeH).toBe(m.pad);
+    expect(m.pad).toBeGreaterThanOrEqual(24);
+    expect(m.outerW).toBe(1000 + m.pad * 2);
+    expect(m.outerH).toBe(700 + m.pad * 2);
+  });
+});
+
+describe('frame widths, tones and styles', () => {
+  it('offers distinct width choices inside the slider range', () => {
+    expect(new Set(FRAME_WIDTHS.map((w) => w.id)).size).toBe(FRAME_WIDTHS.length);
+    for (const w of FRAME_WIDTHS) {
+      expect(w.padding).toBeGreaterThanOrEqual(0);
+      expect(w.padding).toBeLessThanOrEqual(100);
+    }
+  });
+
+  it('offers neutral tones that survive normaliseBackground as solid colours', () => {
+    expect(new Set(FRAME_TONES.map((t) => t.id)).size).toBe(FRAME_TONES.length);
+    for (const tone of FRAME_TONES) {
+      expect(normalizeBackground({ kind: 'solid', color: tone.color })).toEqual({
+        kind: 'solid',
+        color: tone.color,
+      });
+    }
+  });
+
+  it('coerces an unknown stored style to the plain border', () => {
+    expect(normalizeStyle('browser')).toBe('browser');
+    expect(normalizeStyle('border')).toBe('border');
+    expect(normalizeStyle('nope')).toBe('border');
+    expect(normalizeStyle(null)).toBe('border');
   });
 });
 

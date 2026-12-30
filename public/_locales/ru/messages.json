@@ -2221,6 +2221,38 @@
     "message": "Beautify: отступы, углы, тень, фон",
     "description": "Editor: tooltip for the Beautify menu trigger."
   },
+  "editorFrameStyle": {
+    "message": "Стиль",
+    "description": "Editor beautify menu: frame style field group label."
+  },
+  "editorFrameStyleBorder": {
+    "message": "Рамка",
+    "description": "Editor beautify menu: plain padding border style."
+  },
+  "editorFrameStyleBrowser": {
+    "message": "Браузер",
+    "description": "Editor beautify menu: macOS-style browser window shell style."
+  },
+  "editorFrameWidth": {
+    "message": "Ширина",
+    "description": "Editor beautify menu: frame width field group label (with resolved pixel value)."
+  },
+  "editorFrameWidthNone": {
+    "message": "Нет",
+    "description": "Editor beautify menu: zero frame width choice."
+  },
+  "editorFrameWidthSlim": {
+    "message": "Узкая",
+    "description": "Editor beautify menu: slim frame width choice."
+  },
+  "editorFrameWidthRegular": {
+    "message": "Обычная",
+    "description": "Editor beautify menu: regular frame width choice."
+  },
+  "editorFrameWidthWide": {
+    "message": "Широкая",
+    "description": "Editor beautify menu: wide frame width choice."
+  },
   "editorLook": {
     "message": "Вид",
     "description": "Editor beautify menu: the Look field group label."
@@ -2250,6 +2282,42 @@
   "editorBackground": {
     "message": "Фон",
     "description": "Editor beautify menu: the Background field group label."
+  },
+  "editorTonePorcelain": {
+    "message": "Фарфор",
+    "description": "Editor beautify menu: accessible label for the Фарфор background tone swatch."
+  },
+  "editorToneLinen": {
+    "message": "Лён",
+    "description": "Editor beautify menu: accessible label for the Лён background tone swatch."
+  },
+  "editorToneMist": {
+    "message": "Туман",
+    "description": "Editor beautify menu: accessible label for the Туман background tone swatch."
+  },
+  "editorToneSage": {
+    "message": "Шалфей",
+    "description": "Editor beautify menu: accessible label for the Шалфей background tone swatch."
+  },
+  "editorToneStone": {
+    "message": "Камень",
+    "description": "Editor beautify menu: accessible label for the Камень background tone swatch."
+  },
+  "editorToneGraphite": {
+    "message": "Графит",
+    "description": "Editor beautify menu: accessible label for the Графит background tone swatch."
+  },
+  "editorToneSlate": {
+    "message": "Сланец",
+    "description": "Editor beautify menu: accessible label for the Сланец background tone swatch."
+  },
+  "editorToneEspresso": {
+    "message": "Эспрессо",
+    "description": "Editor beautify menu: accessible label for the Эспрессо background tone swatch."
+  },
+  "editorToneMidnight": {
+    "message": "Полночь",
+    "description": "Editor beautify menu: accessible label for the Полночь background tone swatch."
   },
   "editorTransparent": {
     "message": "Прозрачный",

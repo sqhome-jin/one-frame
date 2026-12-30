@@ -80,6 +80,12 @@ export class CanvasController {
   draft: Annotation | null = null;
   /** Currently selected annotation ids (handles drawn in screen space later). */
   selectedIds: string[] = [];
+  /**
+   * An annotation edited through a live DOM control (the text overlay), which
+   * paints its own copy. Hidden on canvas so both copies never overlap; the
+   * annotation itself stays committed so undo, draft, and export still include it.
+   */
+  private hiddenAnnotationId: string | null = null;
   /** A transient crop rectangle (tool action), rendered as a dim preview. */
   cropRect: Rect | null = null;
   /** Which crop handle the keyboard is aimed at, or null while none is picked. */
@@ -203,6 +209,13 @@ export class CanvasController {
 
   setSelected(ids: string[]): void {
     this.selectedIds = ids;
+    this.render();
+  }
+
+  /** Hide one annotation from the preview while its live editor owns the text. */
+  setHiddenAnnotation(id: string | null): void {
+    if (this.hiddenAnnotationId === id) return;
+    this.hiddenAnnotationId = id;
     this.render();
   }
 
@@ -454,7 +467,7 @@ export class CanvasController {
     const out: Annotation[] = [];
     for (const id of ids) {
       const a = anns.find((x) => x.id === id);
-      if (a && this.annotationOffset(a) !== null) out.push(a);
+      if (a && a.id !== this.hiddenAnnotationId && this.annotationOffset(a) !== null) out.push(a);
     }
     return out;
   }
@@ -539,7 +552,7 @@ export class CanvasController {
       // already carries the device pixel ratio from setTransform in render(),
       // so the scale passed here must include dpr too, or the shadow drifts
       // from the export (which composes at 1x with no dpr) on a Retina display.
-      paintFrame(ctx, m, this.frame.background, this.view.zoom * this.dpr);
+      paintFrame(ctx, m, this.frame.background, this.view.zoom * this.dpr, this.frame.style);
       ctx.restore();
     } else {
       // Shadow behind the image rect, so a light screenshot keeps an edge.
@@ -571,7 +584,7 @@ export class CanvasController {
     // picture) and then vanish at export (composeFinal always clips) —
     // whichever behaviour a user saw depended on which surface they looked
     // at, and only one of the two could be right.
-    clipToFrame(ctx, m);
+    clipToFrame(ctx, m, this.frame.style);
     ctx.imageSmoothingEnabled = this.view.zoom <= 1;
     this.paintPicture(ctx, img, this.draft);
     if (this.cropRect) {
@@ -649,9 +662,9 @@ export class CanvasController {
     if (!ctx) throw new Error('Canvas 2D context unavailable');
     // Origin at the screenshot's top-left, matching annotation coordinates.
     ctx.translate(m.pad, m.pad);
-    paintFrame(ctx, m, this.frame.background, 1);
+    paintFrame(ctx, m, this.frame.background, 1, this.frame.style);
     ctx.save();
-    clipToFrame(ctx, m);
+    clipToFrame(ctx, m, this.frame.style);
     this.paintPicture(ctx, img, null);
     ctx.restore();
     return canvas;
@@ -696,7 +709,9 @@ export class CanvasController {
       this.spotlightLayer,
     );
     ctx.restore();
-    for (const a of this.annotations) this.paintAnnotation(ctx, a, img);
+    for (const a of this.annotations) {
+      if (a.id !== this.hiddenAnnotationId) this.paintAnnotation(ctx, a, img);
+    }
     if (draft) this.paintAnnotation(ctx, draft, img);
   }
 

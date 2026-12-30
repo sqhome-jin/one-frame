@@ -181,10 +181,10 @@ export function drawExportFrame(
 
   // `paintFrame` paints nothing when the metrics say the frame is off, so a
   // disabled frame needs no guard here.
-  paintFrame(ctx, m, inputs.frame.background, 1);
+  paintFrame(ctx, m, inputs.frame.background, 1, inputs.frame.style);
 
   ctx.save();
-  clipToFrame(ctx, m);
+  clipToFrame(ctx, m, inputs.frame.style);
 
   // The area is the picture: everything below works in its pixels, and only
   // the video read is offset back into the whole tab.
