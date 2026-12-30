@@ -3505,7 +3505,7 @@ async function testBeautifyLooks(browser, base, messages) {
   assert(restored.name === null, 'and its accessible name is back to the plain label');
 
   step('task 26: a background picked by hand modifies the look the same way');
-  await page.click('.swatch[aria-label="Mint"]');
+  await page.click('.swatch[aria-label="Sage"]');
   await settle();
   const bgChanged = (await looks()).find((l) => l.label === 'Poster');
   assert(
