@@ -14,7 +14,13 @@ import {
   type ToolDef,
 } from './tools';
 import { IMAGE_FORMATS, type ImageFormat } from './export';
-import { clampPdfMargin, MAX_PDF_MARGIN_MM, MIN_PDF_MARGIN_MM, type PdfOptions } from './pdf';
+import {
+  clampPdfMargin,
+  MAX_PDF_MARGIN_MM,
+  MIN_PDF_MARGIN_MM,
+  normalizePdfPageSize,
+  type PdfOptions,
+} from './pdf';
 import {
   BLUR_STRENGTH_MAX,
   BLUR_STRENGTH_MIN,
@@ -281,10 +287,11 @@ export function App() {
     // an earlier export dialog lives only in storage. Same re-read as
     // ExportDialog's own effect.
     const s = await getSettings().catch(() => ed.settings);
+    const multiPage = s?.pdfMultiPage ?? false;
     const opts: PdfOptions = {
-      pageSize: s?.pdfPageSize ?? 'a4',
+      pageSize: normalizePdfPageSize(s?.pdfPageSize ?? 'full', multiPage),
       orientation: s?.pdfOrientation ?? 'portrait',
-      multiPage: s?.pdfMultiPage ?? true,
+      multiPage,
       marginMm: s?.pdfMarginMm ?? 8,
     };
     try {
@@ -1121,12 +1128,12 @@ function ExportDialog({
   const [filenameBase, setFilenameBase] = useState(ed.defaultFilename());
 
   const [pdfPageSize, setPdfPageSize] = useState<'a4' | 'letter' | 'full'>(
-    ed.settings?.pdfPageSize ?? 'a4',
+    normalizePdfPageSize(ed.settings?.pdfPageSize ?? 'full', ed.settings?.pdfMultiPage ?? false),
   );
   const [pdfOrientation, setPdfOrientation] = useState<'portrait' | 'landscape'>(
     ed.settings?.pdfOrientation ?? 'portrait',
   );
-  const [pdfMultiPage, setPdfMultiPage] = useState(ed.settings?.pdfMultiPage ?? true);
+  const [pdfMultiPage, setPdfMultiPage] = useState(ed.settings?.pdfMultiPage ?? false);
   const [pdfMargin, setPdfMargin] = useState(ed.settings?.pdfMarginMm ?? 8);
   // Same raw-text-then-commit split as widthText/widthNotice above.
   const [marginText, setMarginText] = useState<string | null>(null);
@@ -1147,7 +1154,7 @@ function ExportDialog({
         const fmt = s.defaultFormat;
         if (fmt === 'pdf' || fmt === 'png' || fmt === 'jpeg' || fmt === 'webp') setFormat(fmt);
         setQuality(s.quality);
-        setPdfPageSize(s.pdfPageSize);
+        setPdfPageSize(normalizePdfPageSize(s.pdfPageSize, s.pdfMultiPage));
         setPdfOrientation(s.pdfOrientation);
         setPdfMultiPage(s.pdfMultiPage);
         setPdfMargin(s.pdfMarginMm);
@@ -1186,7 +1193,7 @@ function ExportDialog({
     try {
       if (format === 'pdf') {
         const opts: PdfOptions = {
-          pageSize: pdfPageSize,
+          pageSize: normalizePdfPageSize(pdfPageSize, pdfMultiPage),
           orientation: pdfOrientation,
           multiPage: pdfMultiPage,
           marginMm: pdfMargin,
@@ -1394,6 +1401,30 @@ function ExportDialog({
         {showPdfOptions ? (
           <>
             <div class="modal-row">
+              <div class="field-label">{t('editorPdfPageMode')}</div>
+              <div class="segmented">
+                <button
+                  class={`segmented-btn${!pdfMultiPage ? ' is-selected' : ''}`}
+                  aria-pressed={!pdfMultiPage}
+                  onClick={() => setPdfMultiPage(false)}
+                >
+                  {t('editorPdfSinglePage')}
+                </button>
+                <button
+                  class={`segmented-btn${pdfMultiPage ? ' is-selected' : ''}`}
+                  aria-pressed={pdfMultiPage}
+                  onClick={() => {
+                    // "Full" is a single custom-sized page; multi-page needs a
+                    // fixed sheet size to slice into.
+                    if (isFull) setPdfPageSize('a4');
+                    setPdfMultiPage(true);
+                  }}
+                >
+                  {t('editorPdfMultiPages')}
+                </button>
+              </div>
+            </div>
+            <div class="modal-row">
               <div class="field-label">{t('editorPageSize')}</div>
               <div class="segmented">
                 <button
@@ -1413,6 +1444,7 @@ function ExportDialog({
                 <button
                   class={`segmented-btn${pdfPageSize === 'full' ? ' is-selected' : ''}`}
                   aria-pressed={pdfPageSize === 'full'}
+                  disabled={pdfMultiPage}
                   onClick={() => setPdfPageSize('full')}
                 >
                   {t('editorFull')}
@@ -1441,16 +1473,6 @@ function ExportDialog({
               </div>
             </div>
             <div class="modal-row check-row">
-              <label class="check-label">
-                <input
-                  type="checkbox"
-                  class="switch"
-                  checked={pdfMultiPage && !isFull}
-                  disabled={isFull}
-                  onChange={(e) => setPdfMultiPage((e.target as HTMLInputElement).checked)}
-                />
-                {t('editorSplitPages')}
-              </label>
               <label class="check-label">
                 {t('editorMargin')}
                 <input

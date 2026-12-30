@@ -1804,7 +1804,7 @@
     "description": "Editor export dialog: the PDF format card’s name."
   },
   "editorFormatPdfHint": {
-    "message": "문서 · 여러 페이지",
+    "message": "문서 · 한 페이지",
     "description": "Editor export dialog: the PDF format card’s hint."
   },
   "editorScale": {
@@ -1856,6 +1856,18 @@
   "editorPageSize": {
     "message": "페이지 크기",
     "description": "Editor export dialog: the PDF page-size field label."
+  },
+  "editorPdfPageMode": {
+    "message": "페이지 수",
+    "description": "Editor export dialog: the PDF single-page / multi-page field label."
+  },
+  "editorPdfSinglePage": {
+    "message": "한 페이지",
+    "description": "Editor export dialog: PDF option for one page sized to the whole capture."
+  },
+  "editorPdfMultiPages": {
+    "message": "여러 페이지",
+    "description": "Editor export dialog: PDF option for splitting the capture across pages."
   },
   "editorA4": {
     "message": "A4",

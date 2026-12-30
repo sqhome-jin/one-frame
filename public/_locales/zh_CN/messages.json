@@ -1804,7 +1804,7 @@
     "description": "Editor export dialog: the PDF format card’s name."
   },
   "editorFormatPdfHint": {
-    "message": "文档 · 多页",
+    "message": "文档 · 单页",
     "description": "Editor export dialog: the PDF format card’s hint."
   },
   "editorScale": {
@@ -1856,6 +1856,18 @@
   "editorPageSize": {
     "message": "页面大小",
     "description": "Editor export dialog: the PDF page-size field label."
+  },
+  "editorPdfPageMode": {
+    "message": "页数",
+    "description": "Editor export dialog: the PDF single-page / multi-page field label."
+  },
+  "editorPdfSinglePage": {
+    "message": "单页",
+    "description": "Editor export dialog: PDF option for one page sized to the whole capture."
+  },
+  "editorPdfMultiPages": {
+    "message": "多页",
+    "description": "Editor export dialog: PDF option for splitting the capture across pages."
   },
   "editorA4": {
     "message": "A4",

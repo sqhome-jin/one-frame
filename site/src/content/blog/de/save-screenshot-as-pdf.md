@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Um in One Frame einen Screenshot als PDF zu speichern, öffnest du die Aufnahme im Editor, klickst auf **Bild speichern**, um den Dialog **Exportieren** zu öffnen, und wählst **PDF**. Die Schaltfläche **PDF** in der oberen Leiste speichert mit einem Klick ein PDF mit deinen gespeicherten PDF-Einstellungen: A4, Hochformat und mehrere Seiten, bis du sie im Dialog änderst. Wähle eine einzelne Bildseite, ein A4- oder Letter-Layout oder einen mehrseitigen Export, je nachdem, wie das Dokument gelesen wird.
+Um in One Frame einen Screenshot als PDF zu speichern, öffnest du die Aufnahme im Editor, klickst auf **Bild speichern**, um den Dialog **Exportieren** zu öffnen, und wählst **PDF**. Die Schaltfläche **PDF** in der oberen Leiste speichert mit einem Klick ein PDF mit deinen gespeicherten PDF-Einstellungen: eine Seite in Bildgröße, bis du sie im Dialog änderst. Wähle eine einzelne Bildseite, ein A4- oder Letter-Layout oder einen mehrseitigen Export, je nachdem, wie das Dokument gelesen wird.
 
 ## Den Screenshot aufnehmen und vorbereiten
 

@@ -24,6 +24,22 @@ export const MIN_PDF_MARGIN_MM = 0;
 export const MAX_PDF_MARGIN_MM = 40;
 
 /**
+ * PDF page-box ceiling: 14,400 pt (200 in) per side in default user space,
+ * per ISO 32000-1 Annex C and Acrobat's implementation limit. Beyond it,
+ * Acrobat warns "The dimensions of this page are out-of-range" and silently
+ * truncates the page, so a single-page export must scale down instead.
+ */
+export const MAX_PDF_PAGE_PT = 14400;
+
+/** "Full" is a single custom-sized page; multi-page needs a fixed sheet size. */
+export function normalizePdfPageSize(
+  size: PdfOptions['pageSize'],
+  multiPage: boolean,
+): PdfOptions['pageSize'] {
+  return multiPage && size === 'full' ? 'a4' : size;
+}
+
+/**
  * Hold a typed margin inside the declared 0-40mm range. Non-finite input (an
  * emptied field parses to 0 via Number(''), which is already in range and
  * needs no fallback here — this guards the harder case, a value like Infinity
@@ -41,9 +57,29 @@ const PAGE_SIZES_MM: Record<'a4' | 'letter', [number, number]> = {
 
 const PX_TO_MM = 25.4 / 96;
 const MM_TO_PT = 72 / 25.4;
+const PX_TO_PT = 72 / 96;
 const OVERLAP_MM = 5;
 
 const pt = (mm: number) => mm * MM_TO_PT;
+
+/**
+ * Layout for the "full" single-page strategy: one page matching the canvas
+ * aspect ratio at 96 dpi, scaled down only if a side would exceed the PDF
+ * page-box ceiling. Returns the page box and the applied scale (1 normally).
+ */
+export function fullPageBox(
+  imgWpx: number,
+  imgHpx: number,
+): {
+  widthPt: number;
+  heightPt: number;
+  scale: number;
+} {
+  const w = imgWpx * PX_TO_PT;
+  const h = imgHpx * PX_TO_PT;
+  const scale = Math.min(1, MAX_PDF_PAGE_PT / w, MAX_PDF_PAGE_PT / h);
+  return { widthPt: w * scale, heightPt: h * scale, scale };
+}
 
 /** Reported once per page from the multi-page loop below — the only stage in
  * this module with real, discrete work to report. `total` is the loop's own
@@ -67,10 +103,11 @@ export async function exportPdf(
   const pages: PdfPage[] = [];
 
   if (opts.pageSize === 'full') {
+    const box = fullPageBox(imgW, imgH);
     pages.push({
-      widthPt: pt(imgWmm),
-      heightPt: pt(imgHmm),
-      image: { canvas, xPt: 0, yPt: 0, wPt: pt(imgWmm), hPt: pt(imgHmm) },
+      widthPt: box.widthPt,
+      heightPt: box.heightPt,
+      image: { canvas, xPt: 0, yPt: 0, wPt: box.widthPt, hPt: box.heightPt },
     });
     await savePdf(pages, filename);
     return;

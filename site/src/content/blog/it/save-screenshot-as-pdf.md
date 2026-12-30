@@ -7,7 +7,7 @@ published: 2026-09-18
 updated: 2026-10-09
 ---
 
-Per salvare uno screenshot come PDF in One Frame, apri la cattura nell’editor, clicca **Salva immagine** per aprire la finestra **Esporta** e seleziona **PDF**. Il pulsante **PDF** nella barra superiore ne salva uno con un solo clic usando le impostazioni PDF salvate: A4, verticale e più pagine, finché non le cambi nella finestra. Scegli una pagina a immagine singola, un layout A4 o Letter o un’esportazione su più pagine in base a come verrà letto il documento.
+Per salvare uno screenshot come PDF in One Frame, apri la cattura nell’editor, clicca **Salva immagine** per aprire la finestra **Esporta** e seleziona **PDF**. Il pulsante **PDF** nella barra superiore ne salva uno con un solo clic usando le impostazioni PDF salvate: una sola pagina delle dimensioni dell’immagine, finché non le cambi nella finestra. Scegli una pagina a immagine singola, un layout A4 o Letter o un’esportazione su più pagine in base a come verrà letto il documento.
 
 ## Cattura e prepara lo screenshot
 
